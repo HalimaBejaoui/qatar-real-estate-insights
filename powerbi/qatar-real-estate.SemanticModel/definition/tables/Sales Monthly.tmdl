@@ -1,0 +1,101 @@
+/// Registered property sales (land, homes, buildings; flats are separate) summed per month, municipality and type, from the weekly registered-sales bulletins.
+table 'Sales Monthly'
+	lineageTag: ddb025fe-e5a7-523c-91c4-b67fc464df02
+
+	/// Month. Related to Date.
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: ce79acfb-b443-530d-b53e-4ebc2f13552d
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Related to Municipality.
+	column Municipality
+		dataType: string
+		isHidden
+		lineageTag: 84fd6b37-93f3-5bdc-af44-3cb4331540e1
+		summarizeBy: none
+		sourceColumn: Municipality
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Related to Segment.
+	column 'Segment Key'
+		dataType: string
+		isHidden
+		lineageTag: d8029c24-ea38-54fb-9df6-b74305480f38
+		summarizeBy: none
+		sourceColumn: Segment Key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Registered sales (parcel rows).
+	column 'Deal Count'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 0b4857f6-8a1d-53bc-8c1d-018e259dc803
+		summarizeBy: none
+		sourceColumn: Deal Count
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Value of the shares actually sold, QAR.
+	column 'Value QAR'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 934b84b2-29dc-56e2-b206-22b1248bde13
+		summarizeBy: none
+		sourceColumn: Value QAR
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sales used for price per m² (no outliers).
+	column 'Analysis Deal Count'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: c73d5ce9-efcd-5117-9dad-c4f001eeb1c6
+		summarizeBy: none
+		sourceColumn: Analysis Deal Count
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Full property value of the analysis sales, QAR.
+	column 'Analysis Value QAR'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 3942a55b-5a3c-5605-8e93-595ece199b21
+		summarizeBy: none
+		sourceColumn: Analysis Value QAR
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Plot area of the analysis sales, m².
+	column 'Analysis Area m2'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: f0d9ff5a-2895-5e43-b0fe-6d7d0aa622e5
+		summarizeBy: none
+		sourceColumn: Analysis Area m2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Monthly' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "sales_monthly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Month Start", type date}, {"Municipality", type text}, {"Segment Key", type text}, {"Deal Count", Int64.Type}, {"Value QAR", type number}, {"Analysis Deal Count", Int64.Type}, {"Analysis Value QAR", type number}, {"Analysis Area m2", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

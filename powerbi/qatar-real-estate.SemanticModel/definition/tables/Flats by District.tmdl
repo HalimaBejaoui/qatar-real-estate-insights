@@ -1,0 +1,77 @@
+/// Registered flat sales since Aug 2025, districts with 20 or more sales.
+table 'Flats by District'
+	lineageTag: 24edb365-c3c7-507d-a809-9812a5068284
+
+	/// District.
+	column District
+		dataType: string
+		lineageTag: b352fcca-7d60-5c77-821f-3453ecc04edc
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Flat sales.
+	column 'Deal Count'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: c813f43d-744a-51e7-91d8-07230fc5df82
+		summarizeBy: none
+		sourceColumn: Deal Count
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Median QAR per m².
+	column 'Median Price m2'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: d629f07b-61b6-52a4-ae7d-f06c3ba46a3e
+		summarizeBy: none
+		sourceColumn: Median Price m2
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Median price, QAR.
+	column 'Median Price QAR'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 5ed35bc2-4cd1-56be-ae86-14e96e769d41
+		summarizeBy: none
+		sourceColumn: Median Price QAR
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Median size, m².
+	column 'Median Size m2'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: e03cb320-6c4f-5ee0-bded-ffaebbdf3a60
+		summarizeBy: none
+		sourceColumn: Median Size m2
+
+		annotation SummarizationSetBy = Automatic
+
+	/// المنطقة
+	column 'District (Arabic)'
+		dataType: string
+		lineageTag: aed753a7-a5d0-5c6f-b9b8-5136c89e52a5
+		summarizeBy: none
+		sourceColumn: District (Arabic)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Flats by District' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "flats_by_district.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"District", type text}, {"Deal Count", Int64.Type}, {"Median Price m2", type number}, {"Median Price QAR", type number}, {"Median Size m2", type number}, {"District (Arabic)", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

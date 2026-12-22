@@ -1,0 +1,29 @@
+step,rows,detail
+sales: read,30564,weekly-real-estates-sales-bulletin.csv
+sales: repeats removed,0,"exact repeat of a (transaction, parcel) pair"
+bulletin files: shared with portal,4272,"English rules agree with Arabic: segment 98.3%, zoning 98.8%"
+bulletin files: district via boundaries,23,"English name not in the portal, matched on the official boundary names"
+bulletin files: district unmatched,0,kept under its English name
+bulletin files: sales added,1391,"2026-01-01 to 2026-12-10, not in the portal file"
+sales: no date (flagged),1043,"kept for cross-section, not time series"
+sales: outliers (flagged),532,|robust z| > 4.0 on log price per m2 within segment and municipality
+sales: type 'other' (flagged),57,"majlis, yards, schools, farms..."
+sales: in analysis,30333,"dated, not outlier, known type"
+sales: zone match ambiguous,2838,rows
+sales: zone match name,371,rows
+sales: zone match none,452,rows
+sales: zone match number,2826,rows
+sales: zone match official,25468,rows
+units: read,1717,weekly-residential-units-sales-bulletin.csv
+units: repeats removed,0,"exact repeat of transaction, parcel, area and value"
+units: size corrected,73,portal size shifted by one row; publisher's size used (its price per m2 fits)
+units: bulletin files district unmatched,0,kept under its English name
+units: bulletin files flats added,510,"2026-01-01 to 2026-12-10, not in the portal file"
+units: outliers (flagged),4,|robust z| > 4.0
+units: in analysis,2223,"dated, not outlier"
+weeks: total,336,2020-07-05 to 2026-12-06
+weeks: zero sales,22,no registrations published
+weeks: normal,312,status of the week
+weeks: eid_holiday,10,status of the week
+weeks: low_unexplained,8,status of the week
+weeks: missing_run,6,status of the week

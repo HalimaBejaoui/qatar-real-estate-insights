@@ -1,0 +1,40 @@
+area_name,home,bedrooms,listings,median_rent_month,median_size_m2
+Al Khor,villa,5,40,14000.0,435.0
+Al Shamal,villa,5,22,12000.0,375.5
+Al Wakra,flat,1,75,2700.0,47.0
+Al Wakra,flat,2,210,3700.0,93.0
+Al Wakra,flat,3,129,4900.0,120.0
+Al Wakra,villa,4,55,7400.0,199.0
+Al Wakra,villa,5,58,12000.0,450.0
+Doha,flat,0,904,2800.0,55.5
+Doha,flat,1,2143,4615.0,90.0
+Doha,flat,2,3779,5800.0,120.0
+Doha,flat,3,1431,7000.0,150.0
+Doha,flat,4,175,12000.0,273.0
+Doha,flat,5,88,15000.0,400.0
+Doha,villa,0,73,2500.0,45.0
+Doha,villa,1,61,3300.0,65.0
+Doha,villa,2,54,7000.0,130.0
+Doha,villa,3,703,11000.0,300.0
+Doha,villa,4,1107,12688.0,350.0
+Doha,villa,5,1394,14000.0,400.0
+Lusail,flat,0,116,4500.0,60.0
+Lusail,flat,1,1580,6999.0,96.0
+Lusail,flat,2,2349,9000.0,135.0
+Lusail,flat,3,526,12000.0,171.5
+Lusail,villa,4,36,24749.5,280.0
+Lusail,villa,5,49,35000.0,1000.0
+The Pearl,flat,0,547,6428.0,67.0
+The Pearl,flat,1,1959,8250.0,110.0
+The Pearl,flat,2,1454,11500.0,157.0
+The Pearl,flat,3,602,15500.0,210.0
+The Pearl,flat,4,66,16000.0,313.0
+The Pearl,flat,5,48,39500.0,707.0
+The Pearl,villa,1,77,9965.0,121.0
+The Pearl,villa,2,111,12143.0,157.0
+The Pearl,villa,3,31,22072.0,330.0
+The Pearl,villa,4,39,26000.0,480.0
+The Pearl,villa,5,152,40000.0,559.0
+Umm Salal Mohammed,flat,1,30,3500.0,70.0
+Umm Salal Mohammed,flat,2,31,5142.0,105.0
+Umm Salal Mohammed,villa,5,82,10500.0,380.0

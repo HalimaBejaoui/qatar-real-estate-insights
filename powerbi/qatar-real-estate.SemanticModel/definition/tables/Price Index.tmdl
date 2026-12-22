@@ -1,0 +1,122 @@
+/// Quarterly like-for-like (hedonic) price index, Jul-Sep 2020 = 100, with 95% range, next to the simple median price per m² on the same base.
+table 'Price Index'
+	lineageTag: 8d50ceb3-caa7-5b9b-b359-951049590bb1
+
+	/// Quarter. Related to Date.
+	column 'Quarter Start'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 22c28613-7223-5804-8002-a6c60c510dbd
+		summarizeBy: none
+		sourceColumn: Quarter Start
+
+		annotation SummarizationSetBy = Automatic
+
+	/// True when the quarter has ended in the data.
+	column 'Quarter Complete'
+		dataType: boolean
+		isHidden
+		lineageTag: a546de35-c523-5005-b1cc-d18ea93b1238
+		summarizeBy: none
+		sourceColumn: Quarter Complete
+
+		annotation SummarizationSetBy = Automatic
+
+	/// All property, Land or Single homes.
+	column Series
+		dataType: string
+		lineageTag: 7272ec3c-efae-58ff-8b4b-9ed83bc86c84
+		summarizeBy: none
+		sourceColumn: Series
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Like-for-like index.
+	column Index
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 9fcd6c9b-866a-5dc0-b40c-16d9a4f03768
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Lower end of the 95% range.
+	column 'Index Low'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 0882ed7e-10f9-540d-be1b-10d8160b4b62
+		summarizeBy: none
+		sourceColumn: Index Low
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Upper end of the 95% range.
+	column 'Index High'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: cc1afbc3-ddbe-5715-8ebe-29a6a497e4b2
+		summarizeBy: none
+		sourceColumn: Index High
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Simple median price per m², same base.
+	column 'Simple Median Index'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 2c5546fe-91f5-5bf3-8c66-634dc5939196
+		summarizeBy: none
+		sourceColumn: Simple Median Index
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Index after inflation (general CPI); ends Dec 2025.
+	column 'Real Index'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 5718f614-e6c0-5d8c-89f1-29dc896fba81
+		summarizeBy: none
+		sourceColumn: Real Index
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sales used that quarter.
+	column 'Index Sales'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: b91c9f4d-1882-50a2-8047-d6bdcfd60c90
+		summarizeBy: none
+		sourceColumn: Index Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Simple median QAR per m².
+	column 'Median Price m2'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 0288b1b6-8044-530a-92a1-4b358214dbe6
+		summarizeBy: none
+		sourceColumn: Median Price m2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Price Index' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "price_index.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Quarter Start", type date}, {"Quarter Complete", type logical}, {"Series", type text}, {"Index", type number}, {"Index Low", type number}, {"Index High", type number}, {"Simple Median Index", type number}, {"Real Index", type number}, {"Index Sales", Int64.Type}, {"Median Price m2", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

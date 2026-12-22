@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qatar Property Price Index & Fair-Price Checker</title>
+<meta name="description" content="Enter a price for a plot, a home or a flat in Qatar and see how it compares with real registered sales.">
+<meta name="theme-color" content="#5e0f28">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a1538'/%3E%3Cpath d='M8 21h16M12 12v9M20 8v13' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <b data-t="name"></b>
+      <nav>
+        <a href="#test" data-t="navGame"></a>
+        <a href="#finding" data-t="navFind"></a>
+        <a href="#about" data-t="navAbout"></a>
+        <button class="lang" id="lang" type="button"></button>
+      </nav>
+    </div>
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap card" id="check">
+    <div class="tabs" id="tabs"></div>
+    <form class="fields" id="fields" onsubmit="return false"></form>
+    <div class="result">
+      <div aria-live="polite">
+        <h2 class="verdict" id="verdict"></h2>
+        <dl class="stats" id="stats"></dl>
+        <p class="note" id="note"></p>
+      </div>
+      <figure>
+        <svg id="strip" role="img"></svg>
+        <figcaption id="stripnote"></figcaption>
+      </figure>
+    </div>
+    <button class="link" id="share" type="button" data-t="share"></button>
+  </section>
+
+  <section class="wrap else" id="else">
+    <h2 id="elseH"></h2>
+    <p class="intro" id="elseP"></p>
+    <div id="elseList"></div>
+  </section>
+
+  <section class="band" id="test">
+    <div class="wrap two">
+      <div>
+        <h2 data-t="testH"></h2>
+        <p class="intro" data-t="testP"></p>
+      </div>
+      <div class="sale" id="sale"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="finding">
+    <h2 class="wide" data-t="findH"></h2>
+    <div class="two flip">
+      <figure>
+        <svg id="lines" role="img"></svg>
+        <figcaption data-t="linesNote"></figcaption>
+      </figure>
+      <div>
+        <h3 data-t="whyH"></h3>
+        <p data-t="findP"></p>
+        <div class="mix" id="mix"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" id="about">
+  <div class="wrap two even">
+    <div>
+      <h2 data-t="byH"></h2>
+      <p class="intro" data-t="byP"></p>
+      <p class="me"><a href="https://www.linkedin.com/in/bejaoui-halima" target="_blank" rel="noopener">LinkedIn</a></p>
+      <figure>
+        <img src="dashboard.png" width="1316" height="740" loading="lazy" id="dash" alt="">
+        <figcaption data-t="dashP"></figcaption>
+      </figure>
+    </div>
+    <div>
+      <h2 data-t="trustH"></h2>
+      <p class="intro" data-t="trustP"></p>
+      <dl class="miss" id="miss"></dl>
+      <details><summary data-t="methodH"></summary><ul id="method"></ul></details>
+      <details><summary data-t="limitsH"></summary><ul id="limits"></ul></details>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" hidden></div>
+<script src="data.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

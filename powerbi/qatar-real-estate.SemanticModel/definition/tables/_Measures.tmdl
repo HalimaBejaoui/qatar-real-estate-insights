@@ -1,0 +1,415 @@
+/// Home table for all report measures. Contains no data.
+table _Measures
+	lineageTag: 2981245d-e758-54a0-bf90-7febcb521119
+
+	/// Value of the property shares sold in the selection, QAR billion.
+	measure 'Value Traded (QAR bn)' = DIVIDE ( SUM ( 'Sales Monthly'[Value QAR] ), 1e9 )
+		formatString: #,0.0
+		displayFolder: 01 Value
+		lineageTag: 52fdb2fb-d4e4-516a-a193-4b13db27c166
+
+	/// Same period one year earlier.
+	measure 'Value Traded PY (QAR bn)' = CALCULATE ( [Value Traded (QAR bn)], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0.0
+		displayFolder: 01 Value
+		lineageTag: 071ceb2a-c510-52d4-9d77-1d4caaf4090c
+
+	/// Value in the like months of the selection (complete this year and last year).
+	measure 'Value Like Months (QAR bn)' = CALCULATE ( [Value Traded (QAR bn)], KEEPFILTERS ( 'Date'[Like Month] = TRUE () ) )
+		formatString: #,0.0
+		displayFolder: 01 Value
+		lineageTag: 11c790c1-89ad-560b-b370-12f65f983be3
+
+	/// Value in the same like months one year earlier.
+	measure 'Value Like Months PY (QAR bn)' = CALCULATE ( [Value Traded (QAR bn)], CALCULATETABLE ( SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Like Month] = TRUE () ) )
+		formatString: #,0.0
+		displayFolder: 01 Value
+		lineageTag: 0c9827dd-fd2d-5fda-add0-42ae305f3ddc
+
+	/// Change in value vs last year over like months only. Blank unless one year is selected.
+	measure 'Value YoY %' = VAR cur = [Value Like Months (QAR bn)] VAR py = [Value Like Months PY (QAR bn)] RETURN IF ( HASONEVALUE ( 'Date'[Year] ) && ( HASONEVALUE ( 'Date'[Month Start] ) || CALCULATE ( DISTINCTCOUNT ( 'Date'[Month Start] ), 'Date'[Like Month] = TRUE () ) >= 3 ) && NOT ISBLANK ( cur ) && NOT ISBLANK ( py ), DIVIDE ( cur - py, py ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01 Value
+		lineageTag: 9f78cf82-5280-5585-9834-95d7eaec61f5
+
+	/// Change in value vs last year over like months, QAR billion.
+	measure 'Value YoY Change (QAR bn)' = VAR cur = [Value Like Months (QAR bn)] VAR py = [Value Like Months PY (QAR bn)] RETURN IF ( HASONEVALUE ( 'Date'[Year] ) && ( HASONEVALUE ( 'Date'[Month Start] ) || CALCULATE ( DISTINCTCOUNT ( 'Date'[Month Start] ), 'Date'[Like Month] = TRUE () ) >= 3 ) && NOT ( ISBLANK ( cur ) && ISBLANK ( py ) ), cur - py )
+		formatString: +#,0.00;-#,0.00;0.00
+		displayFolder: 01 Value
+		lineageTag: 55fade3a-8baf-5c5e-a164-3471537b437f
+
+	/// Registered sales (parcel rows).
+	measure Deals = SUM ( 'Sales Monthly'[Deal Count] )
+		formatString: #,0
+		displayFolder: 02 Deals
+		lineageTag: 6be7084a-2101-53c4-b928-873a4b94de08
+
+	/// Same period one year earlier.
+	measure 'Deals PY' = CALCULATE ( [Deals], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0
+		displayFolder: 02 Deals
+		lineageTag: 9f0c11b3-130d-5162-a4b8-7a1343eba857
+
+	/// Change in deals vs last year over like months only.
+	measure 'Deals YoY %' = VAR cur = CALCULATE ( [Deals], KEEPFILTERS ( 'Date'[Like Month] = TRUE () ) ) VAR py = CALCULATE ( [Deals], CALCULATETABLE ( SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Like Month] = TRUE () ) ) RETURN IF ( HASONEVALUE ( 'Date'[Year] ) && ( HASONEVALUE ( 'Date'[Month Start] ) || CALCULATE ( DISTINCTCOUNT ( 'Date'[Month Start] ), 'Date'[Like Month] = TRUE () ) >= 3 ) && NOT ISBLANK ( cur ) && NOT ISBLANK ( py ), DIVIDE ( cur - py, py ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02 Deals
+		lineageTag: 555a24de-13b7-5787-b1a4-a349afd048bd
+
+	/// Value traded / deals, QAR million.
+	measure 'Average Deal Size (QAR m)' = DIVIDE ( SUM ( 'Sales Monthly'[Value QAR] ), [Deals] ) / 1e6
+		formatString: #,0.00
+		displayFolder: 02 Deals
+		lineageTag: 8dc8cdcf-34e0-5b89-8643-d12029183490
+
+	/// Change in average deal size vs last year over like months.
+	measure 'Average Deal Size YoY %' = VAR cur = CALCULATE ( [Average Deal Size (QAR m)], KEEPFILTERS ( 'Date'[Like Month] = TRUE () ) ) VAR py = CALCULATE ( [Average Deal Size (QAR m)], CALCULATETABLE ( SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Like Month] = TRUE () ) ) RETURN IF ( HASONEVALUE ( 'Date'[Year] ) && ( HASONEVALUE ( 'Date'[Month Start] ) || CALCULATE ( DISTINCTCOUNT ( 'Date'[Month Start] ), 'Date'[Like Month] = TRUE () ) >= 3 ) && NOT ISBLANK ( cur ) && NOT ISBLANK ( py ), DIVIDE ( cur - py, py ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02 Deals
+		lineageTag: 3f7b0f44-04fd-59fe-b3ad-e09f2d465c8c
+
+	/// Total value / total area of the analysis sales. Moves with the mix of what sells; use the like-for-like index for price change.
+	measure 'Average Price per m2 (QAR)' = DIVIDE ( SUM ( 'Sales Monthly'[Analysis Value QAR] ), SUM ( 'Sales Monthly'[Analysis Area m2] ) )
+		formatString: #,0
+		displayFolder: 03 Prices
+		lineageTag: 97811327-2044-5d02-9396-adf9b04ab00b
+
+	/// Change in average price per m² vs last year over like months.
+	measure 'Average Price per m2 YoY %' = VAR cur = CALCULATE ( [Average Price per m2 (QAR)], KEEPFILTERS ( 'Date'[Like Month] = TRUE () ) ) VAR py = CALCULATE ( [Average Price per m2 (QAR)], CALCULATETABLE ( SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Like Month] = TRUE () ) ) RETURN IF ( HASONEVALUE ( 'Date'[Year] ) && ( HASONEVALUE ( 'Date'[Month Start] ) || CALCULATE ( DISTINCTCOUNT ( 'Date'[Month Start] ), 'Date'[Like Month] = TRUE () ) >= 3 ) && NOT ISBLANK ( cur ) && NOT ISBLANK ( py ), DIVIDE ( cur - py, py ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Prices
+		lineageTag: 1cd9216d-ac96-50f3-b055-d3c09c4178c9
+
+	/// Like-for-like price index (Jul-Sep 2020 = 100). One series at a time.
+	measure Index = IF ( HASONEVALUE ( 'Price Index'[Series] ), AVERAGE ( 'Price Index'[Index] ) )
+		formatString: 0.0
+		displayFolder: 03 Prices
+		lineageTag: 06397992-af56-53d9-b5f2-cc9ca4184600
+
+	/// Lower end of the 95% range.
+	measure 'Index Low' = IF ( HASONEVALUE ( 'Price Index'[Series] ), AVERAGE ( 'Price Index'[Index Low] ) )
+		formatString: 0.0
+		displayFolder: 03 Prices
+		lineageTag: da2c970d-09c2-5a68-8b87-4a606f130440
+
+	/// Upper end of the 95% range.
+	measure 'Index High' = IF ( HASONEVALUE ( 'Price Index'[Series] ), AVERAGE ( 'Price Index'[Index High] ) )
+		formatString: 0.0
+		displayFolder: 03 Prices
+		lineageTag: 02ae045e-8a1e-54ca-ae66-6e5871d32809
+
+	/// Simple median price per m² on the same base: moves with the mix.
+	measure 'Simple Median Index' = IF ( HASONEVALUE ( 'Price Index'[Series] ), AVERAGE ( 'Price Index'[Simple Median Index] ) )
+		formatString: 0.0
+		displayFolder: 03 Prices
+		lineageTag: b7976c84-05b1-57b0-9888-3f5b6ac6d098
+
+	/// Like-for-like index vs the same quarter a year earlier. One series at a time.
+	measure 'Index Change vs Year Earlier %' = VAR cur = [Index] VAR ago = CALCULATE ( [Index], DATEADD ( 'Date'[Date], -1, YEAR ) ) RETURN IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( ago ), DIVIDE ( cur, ago ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Prices
+		lineageTag: 639bf7f7-6a8d-5cd2-8278-14fc1d8481f5
+
+	/// Last complete quarter in the selection.
+	measure 'Index Quarter' = CALCULATE ( MAX ( 'Price Index'[Quarter Start] ), 'Price Index'[Quarter Complete] = TRUE () )
+		formatString: yyyy-mm-dd
+		displayFolder: 03 Prices
+		lineageTag: f451dfca-e85f-5883-8c8b-d9fe6d8a8747
+
+	/// e.g. 2026 Q3.
+	measure 'Index Quarter Label' = VAR q = [Index Quarter] RETURN IF ( NOT ISBLANK ( q ), FORMAT ( q, "yyyy" ) & " Q" & ROUNDUP ( MONTH ( q ) / 3, 0 ) )
+		displayFolder: 03 Prices
+		lineageTag: 8bf6ec6a-cec5-53f5-bc86-4f2fcafd3401
+
+	/// Like-for-like index, all property, last complete quarter of the selection.
+	measure 'Index Latest (All Property)' = VAR q = [Index Quarter] RETURN CALCULATE ( AVERAGE ( 'Price Index'[Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "All property", 'Price Index'[Quarter Start] = q )
+		formatString: 0.0
+		displayFolder: 03 Prices
+		lineageTag: 26c6f6a1-a913-5db9-a50f-9ce1044a78d2
+
+	/// Like-for-like price change, all property: last complete quarter vs a year earlier.
+	measure 'Price Change YoY % (All Property)' = VAR q = [Index Quarter] VAR cur = CALCULATE ( AVERAGE ( 'Price Index'[Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "All property", 'Price Index'[Quarter Start] = q ) VAR ago = CALCULATE ( AVERAGE ( 'Price Index'[Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "All property", 'Price Index'[Quarter Start] = EDATE ( q, -12 ) ) RETURN IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( ago ), DIVIDE ( cur, ago ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Prices
+		lineageTag: df277723-3af8-5f72-a85c-70f3110bd16c
+
+	/// Like-for-like price change, land.
+	measure 'Price Change YoY % (Land)' = VAR q = [Index Quarter] VAR cur = CALCULATE ( AVERAGE ( 'Price Index'[Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "Land", 'Price Index'[Quarter Start] = q ) VAR ago = CALCULATE ( AVERAGE ( 'Price Index'[Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "Land", 'Price Index'[Quarter Start] = EDATE ( q, -12 ) ) RETURN IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( ago ), DIVIDE ( cur, ago ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Prices
+		lineageTag: 1538d9a9-9db6-5967-8aee-9d84d1e3eb26
+
+	/// Like-for-like price change, single homes.
+	measure 'Price Change YoY % (Single Homes)' = VAR q = [Index Quarter] VAR cur = CALCULATE ( AVERAGE ( 'Price Index'[Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "Single homes", 'Price Index'[Quarter Start] = q ) VAR ago = CALCULATE ( AVERAGE ( 'Price Index'[Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "Single homes", 'Price Index'[Quarter Start] = EDATE ( q, -12 ) ) RETURN IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( ago ), DIVIDE ( cur, ago ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Prices
+		lineageTag: e42bf8a0-3995-5537-9a6d-179f26cba85b
+
+	/// Like-for-like index, land.
+	measure 'Index Latest (Land)' = VAR q = [Index Quarter] RETURN CALCULATE ( AVERAGE ( 'Price Index'[Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "Land", 'Price Index'[Quarter Start] = q )
+		formatString: 0.0
+		displayFolder: 03 Prices
+		lineageTag: 893ee7ce-008a-56f3-9e9d-62ab50fd4816
+
+	/// Like-for-like index, single homes.
+	measure 'Index Latest (Single Homes)' = VAR q = [Index Quarter] RETURN CALCULATE ( AVERAGE ( 'Price Index'[Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "Single homes", 'Price Index'[Quarter Start] = q )
+		formatString: 0.0
+		displayFolder: 03 Prices
+		lineageTag: a4189416-5ef8-59a1-b91d-e14c79918a18
+
+	/// Simple median index, all property, same quarter.
+	measure 'Simple Median Latest (All Property)' = VAR q = [Index Quarter] RETURN CALCULATE ( AVERAGE ( 'Price Index'[Simple Median Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "All property", 'Price Index'[Quarter Start] = q )
+		formatString: 0.0
+		displayFolder: 03 Prices
+		lineageTag: 89e7cde0-c092-59bb-af11-58b125fc1c20
+
+	/// Simple median vs a year earlier: shows how far the mix of what sells moves the headline price.
+	measure 'Simple Median Change YoY %' = VAR q = [Index Quarter] VAR cur = CALCULATE ( AVERAGE ( 'Price Index'[Simple Median Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "All property", 'Price Index'[Quarter Start] = q ) VAR ago = CALCULATE ( AVERAGE ( 'Price Index'[Simple Median Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "All property", 'Price Index'[Quarter Start] = EDATE ( q, -12 ) ) RETURN IF ( NOT ISBLANK ( cur ) && NOT ISBLANK ( ago ), DIVIDE ( cur, ago ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Prices
+		lineageTag: 326752d0-8a33-5a36-a5bd-30c238119903
+
+	/// Last quarter with inflation data up to the selection (CPI ends Dec 2025).
+	measure 'Real Index Quarter' = VAR q = [Index Quarter] RETURN CALCULATE ( MAX ( 'Price Index'[Quarter Start] ), REMOVEFILTERS ( 'Date' ), NOT ISBLANK ( 'Price Index'[Real Index] ), 'Price Index'[Quarter Start] <= q )
+		formatString: yyyy-mm-dd
+		displayFolder: 03 Prices
+		lineageTag: 2df18068-f27d-500d-a8c5-a0c03f4fd4df
+
+	/// Like-for-like index after general CPI inflation, all property.
+	measure 'Index After Inflation (Latest)' = VAR q = [Real Index Quarter] RETURN CALCULATE ( AVERAGE ( 'Price Index'[Real Index] ), REMOVEFILTERS ( 'Date' ), 'Price Index'[Series] = "All property", 'Price Index'[Quarter Start] = q )
+		formatString: 0.0
+		displayFolder: 03 Prices
+		lineageTag: b76371c0-5fcb-5dd6-9dc2-f47c983bb30a
+
+	/// Card line: latest complete quarter and index level.
+	measure 'Index Ref (All Property)' = VAR i = [Index Latest (All Property)] RETURN IF ( NOT ISBLANK ( i ), [Index Quarter Label] & "  ·  index " & FORMAT ( i, "0.0" ) )
+		displayFolder: 07 Labels
+		lineageTag: c3d0719c-d4b6-5764-84f3-2cdf46ed6e0d
+
+	/// Card line: latest complete quarter and land index level.
+	measure 'Index Ref (Land)' = VAR i = [Index Latest (Land)] RETURN IF ( NOT ISBLANK ( i ), [Index Quarter Label] & "  ·  index " & FORMAT ( i, "0.0" ) )
+		displayFolder: 07 Labels
+		lineageTag: bc53cf21-c932-5550-b92c-774b4b0f37d6
+
+	/// Card line: latest complete quarter and single-homes index level.
+	measure 'Index Ref (Single Homes)' = VAR i = [Index Latest (Single Homes)] RETURN IF ( NOT ISBLANK ( i ), [Index Quarter Label] & "  ·  index " & FORMAT ( i, "0.0" ) )
+		displayFolder: 07 Labels
+		lineageTag: c680e6c4-6b96-5119-b4ab-0bd78bee8d3d
+
+	/// Card line: latest complete quarter and simple-median index level.
+	measure 'Simple Median Ref' = VAR i = [Simple Median Latest (All Property)] RETURN IF ( NOT ISBLANK ( i ), [Index Quarter Label] & "  ·  index " & FORMAT ( i, "0.0" ) )
+		displayFolder: 07 Labels
+		lineageTag: 688bc6c4-003d-5c99-a2fe-58baa2a934c5
+
+	/// Quarter of the after-inflation index.
+	measure 'Real Index Quarter Label' = VAR q = [Real Index Quarter] RETURN IF ( NOT ISBLANK ( q ), FORMAT ( q, "yyyy" ) & " Q" & ROUNDUP ( MONTH ( q ) / 3, 0 ) )
+		displayFolder: 03 Prices
+		lineageTag: 241bcc85-3373-542a-856c-38ffb38a8d85
+
+	/// Median QAR per m², last 36 months.
+	measure 'District Median Price per m2' = IF ( HASONEVALUE ( 'District Prices'[District] ), SUM ( 'District Prices'[Median Price m2] ) )
+		formatString: #,0
+		displayFolder: 03 Prices
+		lineageTag: 295b792b-6d7b-59a8-bd0f-838461838f1d
+
+	/// Arabic name of the district.
+	measure 'District (Arabic)' = SELECTEDVALUE ( 'District Prices'[District (Arabic)] )
+		displayFolder: 03 Prices
+		lineageTag: f209f637-e8ac-50fe-9c79-00b16895995c
+
+	/// Median QAR per m² for flats.
+	measure 'Flat Median Price per m2' = IF ( HASONEVALUE ( 'Flats by District'[District] ), SUM ( 'Flats by District'[Median Price m2] ) )
+		formatString: #,0
+		displayFolder: 03 Prices
+		lineageTag: 8787cb93-1343-5b26-ab43-d521c5d10e1f
+
+	/// Arabic name of the district.
+	measure 'Flat District (Arabic)' = SELECTEDVALUE ( 'Flats by District'[District (Arabic)] )
+		displayFolder: 03 Prices
+		lineageTag: 9c6487e4-e9f3-53d4-9d1e-c7b01b6cd752
+
+	/// Share of the selected value by type.
+	measure 'Share of Value by Type %' = DIVIDE ( [Value Traded (QAR bn)], CALCULATE ( [Value Traded (QAR bn)], ALLSELECTED ( Segment ) ) )
+		formatString: 0.0%
+		displayFolder: 04 Mix and Concentration
+		lineageTag: 1f63659c-62ba-587f-8052-bdec863f2f8b
+
+	/// Land as a share of all value traded in the selection.
+	measure 'Land Share of Value %' = DIVIDE ( CALCULATE ( [Value Traded (QAR bn)], REMOVEFILTERS ( Segment ), Segment[Type Group] = "Land" ), CALCULATE ( [Value Traded (QAR bn)], REMOVEFILTERS ( Segment ) ) )
+		formatString: 0.0%
+		displayFolder: 04 Mix and Concentration
+		lineageTag: d7a6cbe8-1bdb-5f23-94b4-a7e14c8266e7
+
+	/// Land share a year earlier.
+	measure 'Land Share of Value PY %' = CALCULATE ( [Land Share of Value %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: 0.0%
+		displayFolder: 04 Mix and Concentration
+		lineageTag: f84ad0e0-037e-5188-9250-220d284e4a3c
+
+	/// Share of value in the two municipalities with the most value.
+	measure 'Top 2 Municipalities Share %' = VAR t = TOPN ( 2, ALL ( Municipality[Municipality] ), [Value Traded (QAR bn)], DESC ) RETURN DIVIDE ( CALCULATE ( [Value Traded (QAR bn)], REMOVEFILTERS ( Municipality ), t ), CALCULATE ( [Value Traded (QAR bn)], REMOVEFILTERS ( Municipality ) ) )
+		formatString: 0.0%
+		displayFolder: 04 Mix and Concentration
+		lineageTag: 26af3b98-1c6e-5006-ab03-bfd78d9562d2
+
+	/// Names of the two municipalities with the most value.
+	measure 'Top 2 Municipalities' = VAR t = TOPN ( 2, ALL ( Municipality[Municipality] ), [Value Traded (QAR bn)], DESC ) RETURN CONCATENATEX ( t, Municipality[Municipality], " + ", [Value Traded (QAR bn)], DESC )
+		displayFolder: 04 Mix and Concentration
+		lineageTag: aefa5508-d45d-57ea-8a2f-ca48f094055c
+
+	/// Value traded in the last 36 months, QAR billion.
+	measure 'District Value 36m (QAR bn)' = DIVIDE ( SUM ( 'District Activity'[Value QAR] ), 1e9 )
+		formatString: #,0.00
+		displayFolder: 04 Mix and Concentration
+		lineageTag: 77dba903-57bf-52af-ba93-5f207bbaf120
+
+	/// Share of the last 36 months' value in the 10 districts with the most value.
+	measure 'Top 10 Districts Share %' = DIVIDE ( CALCULATE ( SUM ( 'District Activity'[Value QAR] ), 'District Activity'[Top 10] = TRUE () ), SUM ( 'District Activity'[Value QAR] ) )
+		formatString: 0.0%
+		displayFolder: 04 Mix and Concentration
+		lineageTag: 5c650f30-a5c7-58f3-8d52-246b41692319
+
+	/// Arabic name of the district.
+	measure 'District Activity (Arabic)' = SELECTEDVALUE ( 'District Activity'[District (Arabic)] )
+		displayFolder: 04 Mix and Concentration
+		lineageTag: e981b8f7-0d8b-50f3-aa4c-cb67f9ba4c25
+
+	/// Annual asking rent / asking price (per m² medians), Property Finder 17 Dec 2026. Before costs.
+	measure 'Gross Rental Yield %' = IF ( HASONEVALUE ( 'Rental Yield'[Area] ) && HASONEVALUE ( 'Rental Yield'[Home] ), SUM ( 'Rental Yield'[Gross Yield] ) )
+		formatString: 0.0%
+		displayFolder: 05 Rents and Yield
+		lineageTag: 67bf1384-fe35-54ee-897c-8f3b4d019d97
+
+	/// Gross yield, all flats.
+	measure 'Gross Yield Flats (All Qatar)' = CALCULATE ( SUM ( 'Rental Yield'[Gross Yield] ), 'Rental Yield'[Area] = "All Qatar", 'Rental Yield'[Home] = "Flat" )
+		formatString: 0.0%
+		displayFolder: 05 Rents and Yield
+		lineageTag: 18d4f7e6-e1d0-59ef-8a10-9c4dd1bee933
+
+	/// Gross yield, all villas.
+	measure 'Gross Yield Villas (All Qatar)' = CALCULATE ( SUM ( 'Rental Yield'[Gross Yield] ), 'Rental Yield'[Area] = "All Qatar", 'Rental Yield'[Home] = "Villa" )
+		formatString: 0.0%
+		displayFolder: 05 Rents and Yield
+		lineageTag: c3eb2611-ba84-52ae-9c6e-9d772f1cf3a3
+
+	/// Listings behind the yield.
+	measure 'Yield Listings' = SUM ( 'Rental Yield'[Rent Listings] ) + SUM ( 'Rental Yield'[Sale Listings] )
+		formatString: #,0
+		displayFolder: 05 Rents and Yield
+		lineageTag: a55e30e0-9e5c-5150-a609-d2d9a6e42ff6
+
+	/// Listings for rent behind the yield.
+	measure 'Yield Rent Listings' = SUM ( 'Rental Yield'[Rent Listings] )
+		formatString: #,0
+		displayFolder: 05 Rents and Yield
+		lineageTag: 1748bf61-e9c4-5297-aead-c60380dd0105
+
+	/// Ready homes for sale behind the yield.
+	measure 'Yield Sale Listings' = SUM ( 'Rental Yield'[Sale Listings] )
+		formatString: #,0
+		displayFolder: 05 Rents and Yield
+		lineageTag: 0e71dac3-693d-5cc0-8254-cfc183c50680
+
+	/// Flats and villas listed for rent, all Qatar (17 Dec 2026).
+	measure 'Rent Listings (All Qatar)' = CALCULATE ( [Yield Rent Listings], 'Rental Yield'[Area] = "All Qatar" )
+		formatString: #,0
+		displayFolder: 05 Rents and Yield
+		lineageTag: 9a7d5399-e637-539b-bc1a-8a045679011e
+
+	/// Ready flats and villas listed for sale, all Qatar (17 Dec 2026).
+	measure 'Ready Sale Listings (All Qatar)' = CALCULATE ( [Yield Sale Listings], 'Rental Yield'[Area] = "All Qatar" )
+		formatString: #,0
+		displayFolder: 05 Rents and Yield
+		lineageTag: d3d43540-56c5-5dca-862c-85a9bc3dd663
+
+	/// Arabic name of the area.
+	measure 'Yield Area (Arabic)' = SELECTEDVALUE ( 'Rental Yield'[Area (Arabic)] )
+		displayFolder: 05 Rents and Yield
+		lineageTag: ba45ba74-42ae-5d6f-8378-b04ecbd9e502
+
+	/// Median advertised monthly rent, Property Finder, 17 Dec 2026.
+	measure 'Median Rent (QAR per month)' = IF ( HASONEVALUE ( Rents[Area] ) && HASONEVALUE ( Rents[Bedrooms] ) && HASONEVALUE ( Rents[Home] ), SUM ( Rents[Median Rent QAR] ) )
+		formatString: #,0
+		displayFolder: 05 Rents and Yield
+		lineageTag: 268d04f6-e38a-59bd-a985-8c4ed92098e9
+
+	/// Rent for the table; a dash where fewer than 20 listings.
+	measure 'Median Rent Display' = VAR x = [Median Rent (QAR per month)] RETURN IF ( ISBLANK ( x ), "–", FORMAT ( x, "#,0" ) )
+		displayFolder: 07 Labels
+		lineageTag: 05d4a80d-e1df-5aee-9669-d7c7c829ea13
+
+	/// Listings behind the median.
+	measure 'Rent Listings' = SUM ( Rents[Listing Count] )
+		formatString: #,0
+		displayFolder: 05 Rents and Yield
+		lineageTag: 2f502b47-3a78-5205-a3cc-2af271caf558
+
+	/// Arabic name of the area.
+	measure 'Area (Arabic)' = SELECTEDVALUE ( Rents[Area (Arabic)] )
+		displayFolder: 05 Rents and Yield
+		lineageTag: a8b16650-ffe7-5404-9907-5ae41d813e19
+
+	/// Sale-price checker: half of its estimates on 2026 sales it never saw were closer than this.
+	measure 'Sale Checker Median Error %' = DIVIDE ( CALCULATE ( MAX ( 'Model Accuracy'[Median Error %] ), 'Model Accuracy'[Checker] = "Sale price", 'Model Accuracy'[Group] = "All", 'Model Accuracy'[Method Kind] = "Our model" ), 100 )
+		formatString: 0.0%
+		displayFolder: 06 Data Trust
+		lineageTag: 34b7001c-f06a-5b0b-aaa0-9a242790fb0f
+
+	/// Rent checker: half of its estimates on unseen buildings were closer than this.
+	measure 'Rent Checker Median Error %' = DIVIDE ( CALCULATE ( MAX ( 'Model Accuracy'[Median Error %] ), 'Model Accuracy'[Checker] = "Monthly rent", 'Model Accuracy'[Group] = "All", 'Model Accuracy'[Method Kind] = "Our model" ), 100 )
+		formatString: 0.0%
+		displayFolder: 06 Data Trust
+		lineageTag: a409e541-1578-5eaa-bada-7ff284d921ee
+
+	/// The same test for a simple district median, for comparison.
+	measure 'Sale Simple Median Error %' = DIVIDE ( CALCULATE ( MAX ( 'Model Accuracy'[Median Error %] ), 'Model Accuracy'[Checker] = "Sale price", 'Model Accuracy'[Group] = "All", 'Model Accuracy'[Method Kind] = "Simple median" ), 100 )
+		formatString: 0.0%
+		displayFolder: 06 Data Trust
+		lineageTag: f1743dec-fe25-5687-95c3-6cf34049d8ca
+
+	/// The same test for a simple median rent, for comparison.
+	measure 'Rent Simple Median Error %' = DIVIDE ( CALCULATE ( MAX ( 'Model Accuracy'[Median Error %] ), 'Model Accuracy'[Checker] = "Monthly rent", 'Model Accuracy'[Group] = "All", 'Model Accuracy'[Method Kind] = "Simple median" ), 100 )
+		formatString: 0.0%
+		displayFolder: 06 Data Trust
+		lineageTag: aae5332a-9bbe-5700-acdf-df1004e0b638
+
+	/// Median error of the method in context.
+	measure 'Median Error %' = DIVIDE ( AVERAGE ( 'Model Accuracy'[Median Error %] ), 100 )
+		formatString: 0.0%
+		displayFolder: 06 Data Trust
+		lineageTag: 2f5525f1-5eb8-5853-989a-3e5cba88be85
+
+	/// Deals in this data as a share of the announced 2024 total.
+	measure 'Deals Coverage 2024 %' = DIVIDE ( CALCULATE ( MAX ( Coverage[Deals Coverage %] ), Coverage[Period] = "2024" ), 100 )
+		formatString: 0.0%
+		displayFolder: 06 Data Trust
+		lineageTag: b82b9aeb-5f3f-5d37-8488-1a14af3af696
+
+	/// Which months the year-on-year figures compare, e.g. 'like months Feb, Apr–Sep'.
+	measure 'Like Months Label' = IF ( HASONEVALUE ( 'Date'[Year] ), VAR t = MAX ( 'Date'[Like Months Text] ) RETURN IF ( t <> "", t ) )
+		displayFolder: 07 Labels
+		lineageTag: 90e4805c-cd78-5c2b-96ec-2221df6b3dac
+
+	/// Header line: selected year, compared months, data date.
+	measure 'Report Period Label' = VAR last = MAX ( 'Refresh Info'[Last Sale Date] ) VAR y = IF ( HASONEVALUE ( 'Date'[Year] ), FORMAT ( MAX ( 'Date'[Year] ), "0" ), FORMAT ( MIN ( 'Date'[Year] ), "0" ) & "–" & FORMAT ( MAX ( 'Date'[Year] ), "0" ) ) VAR lm = [Like Months Label] RETURN "Year " & y & IF ( NOT ISBLANK ( lm ), "  ·  " & IF ( LEFT ( lm, 4 ) = "like", "vs last year on " ) & lm ) & "  ·  registered sales to " & FORMAT ( last, "d mmm yyyy" )
+		displayFolder: 07 Labels
+		lineageTag: b476c235-67aa-5c15-8a44-8b17d12672e6
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: e96dbfd4-ab01-5440-9603-2099a487e054
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	annotation PBI_ResultType = Table

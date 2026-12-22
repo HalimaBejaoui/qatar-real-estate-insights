@@ -1,0 +1,22 @@
+{
+ "sales_to": "2026-12-10",
+ "sales_from": "2020-07-05",
+ "sales_in_analysis": 30333,
+ "flats_to": "2026-12-10",
+ "flats_in_analysis": 2223,
+ "pf_captured": "2026-12-17",
+ "rent_listings": 22598,
+ "comparable_months": 36,
+ "property_types": {
+  "flat": [
+   "Apartment",
+   "Duplex",
+   "Penthouse"
+  ],
+  "villa": [
+   "Compound",
+   "Townhouse",
+   "Villa"
+  ]
+ }
+}

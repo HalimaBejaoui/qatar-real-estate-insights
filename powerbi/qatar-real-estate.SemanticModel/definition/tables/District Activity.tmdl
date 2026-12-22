@@ -1,0 +1,75 @@
+/// Value traded over the last 36 months: the 10 districts with the most value (20+ sales), and all other districts per municipality.
+table 'District Activity'
+	lineageTag: 49f11401-43c7-5d0a-a274-e10981871124
+
+	/// District, or Other districts.
+	column District
+		dataType: string
+		lineageTag: 79bac0cd-587d-5636-a917-27e3e80ad6c8
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	/// المنطقة
+	column 'District (Arabic)'
+		dataType: string
+		lineageTag: 185b74c0-14f1-5419-9754-b1e7bf556594
+		summarizeBy: none
+		sourceColumn: District (Arabic)
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Related to Municipality.
+	column Municipality
+		dataType: string
+		isHidden
+		lineageTag: 04056bd9-1d9f-5fa8-826e-62255aa86e13
+		summarizeBy: none
+		sourceColumn: Municipality
+
+		annotation SummarizationSetBy = Automatic
+
+	/// True for the 10 districts with the most value.
+	column 'Top 10'
+		dataType: boolean
+		isHidden
+		lineageTag: f5590622-494f-591e-be40-9e34ebe8d4b2
+		summarizeBy: none
+		sourceColumn: Top 10
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sales in the 36 months.
+	column 'Deal Count'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 87053619-680f-593f-b129-fea357fbb48f
+		summarizeBy: none
+		sourceColumn: Deal Count
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Value traded, QAR.
+	column 'Value QAR'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 63fd0f6c-d29b-5ac1-8880-832cdf8eb17f
+		summarizeBy: none
+		sourceColumn: Value QAR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'District Activity' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "district_activity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"District", type text}, {"District (Arabic)", type text}, {"Municipality", type text}, {"Top 10", type logical}, {"Deal Count", Int64.Type}, {"Value QAR", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

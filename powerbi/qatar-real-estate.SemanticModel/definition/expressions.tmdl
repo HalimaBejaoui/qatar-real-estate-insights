@@ -1,0 +1,6 @@
+/// Folder with the CSV files (powerbi/data in the project). Change it if the project moves.
+expression DataFolder = "C:\my projects\qatar-real-estate-insights\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: e4159674-bd0e-55f6-8580-387a2977993e
+
+	annotation PBI_ResultType = Text
+

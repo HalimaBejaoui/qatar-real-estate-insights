@@ -1,0 +1,46 @@
+/// Municipalities of Qatar.
+table Municipality
+	lineageTag: 51d16878-1bb3-5ee4-a723-f4c9ee6270db
+
+	/// Municipality.
+	column Municipality
+		dataType: string
+		isKey
+		sortByColumn: 'Municipality Order'
+		lineageTag: 1a50b53a-532b-5abc-910f-c487f9b93153
+		summarizeBy: none
+		sourceColumn: Municipality
+
+		annotation SummarizationSetBy = Automatic
+
+	/// البلدية
+	column 'Municipality (Arabic)'
+		dataType: string
+		lineageTag: 605b695c-f791-5ad2-86ad-40bfca5d56c0
+		summarizeBy: none
+		sourceColumn: Municipality (Arabic)
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sort order.
+	column 'Municipality Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a2abd98-eae2-5430-9e16-e4f7d4c345e2
+		summarizeBy: none
+		sourceColumn: Municipality Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Municipality = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "municipality.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Municipality", type text}, {"Municipality (Arabic)", type text}, {"Municipality Order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

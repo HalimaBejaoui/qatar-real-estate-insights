@@ -1,0 +1,33 @@
+District,Municipality,Segment Key,Deal Count,Median Price m2,Median Size m2,District (Arabic)
+Al Wukair,Al Wakra,land,820,2473.0,600.0,الوكير
+Al Wakra,Al Wakra,land,337,3014.0,600.0,الوكرة
+Umm Garn,Al Daayen,single_home,311,5859.0,490.0,ام قرن
+Umm Garn,Al Daayen,land,299,3106.0,500.0,ام قرن
+Al Khor,Al Khor and Al Thakhira,single_home,288,3849.0,490.0,الخور
+Umm Slal Ali,Umm Slal,land,285,2947.0,541.0,ام صلال علي
+Al Wakra,Al Wakra,single_home,274,4018.0,546.0,الوكرة
+Al Wukair,Al Wakra,single_home,267,4638.0,524.0,الوكير
+Al Kharaitiyat,Umm Slal,single_home,253,4485.0,600.0,الخريطيات
+Al Thumama 50,Doha,land,227,3236.0,621.0,الثمامة 50
+Umm Slal Ali,Umm Slal,single_home,212,4989.0,493.0,ام صلال علي
+Muaither 53,Al Rayyan,single_home,210,4033.0,494.0,معيذر 53
+Al Thumama 46,Doha,land,205,4090.0,450.0,الثمامة 46
+Al Khor,Al Khor and Al Thakhira,land,203,2586.0,557.0,الخور
+Al Ebb,Al Daayen,land,190,4198.0,541.0,العب
+Aba Al Duloof,Al Shamal,land,165,1561.0,660.0,ابا الظلوف
+Al Ruwais,Al Shamal,land,163,1488.0,614.0,الرويس
+Muaither 55,Al Rayyan,single_home,159,3767.0,738.0,معيذر 55
+New Al Rayyan,Al Rayyan,single_home,154,3220.0,748.0,الريان الجديد
+Old Airport,Doha,single_home,150,5460.0,435.0,المطار العتيق
+Old Airport,Doha,residential_building,101,10459.0,500.0,المطار العتيق
+Madinat Khalifa South,Doha,residential_building,61,11442.0,410.0,مدينة خليفة الجنوبية
+Umm Ghuwailina,Doha,residential_building,50,15256.0,390.0,ام غويلينة
+Fereej Bin Omran,Doha,residential_building,47,13480.0,526.0,فريج بن عمران
+Al Mansoura,Doha,residential_building,40,18439.0,572.0,المنصورة
+Najma,Doha,residential_building,34,14559.0,248.0,نجمة
+Al Sadd 38,Doha,residential_building,23,23143.0,620.0,السد 38
+Muaither 53,Al Rayyan,multi_home,23,4515.0,598.0,معيذر 53
+Al Wakra,Al Wakra,multi_home,23,4082.0,700.0,الوكرة
+Fereej Bin Derhem,Doha,residential_building,22,15156.0,422.0,فريج بن درهم
+Rawdat Al Khail,Doha,residential_building,22,13600.0,650.0,روضة الخيل
+Al Thumama 46,Doha,multi_home,21,4933.0,750.0,الثمامة 46

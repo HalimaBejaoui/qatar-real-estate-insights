@@ -1,0 +1,96 @@
+/// Median advertised monthly rent, Property Finder listings captured 17 Dec 2026, groups of 20 or more listings.
+table Rents
+	lineageTag: 6ec3cf27-076f-5c85-821a-e95e44d1a49d
+
+	/// Area.
+	column Area
+		dataType: string
+		lineageTag: 9ccac553-f2f8-5a7b-8b49-95e425df2cc4
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	/// المنطقة
+	column 'Area (Arabic)'
+		dataType: string
+		lineageTag: cb2c0ff7-db5d-5253-a1b5-7ecdbc6dcc80
+		summarizeBy: none
+		sourceColumn: Area (Arabic)
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Flat or villa.
+	column Home
+		dataType: string
+		lineageTag: 44c45960-e532-59a2-8ddb-0b29b21a5b58
+		summarizeBy: none
+		sourceColumn: Home
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Studio to 5+ bedrooms.
+	column Bedrooms
+		dataType: string
+		sortByColumn: 'Bedrooms Order'
+		lineageTag: f09e8c79-a93d-53f0-9539-a92d50e57f8a
+		summarizeBy: none
+		sourceColumn: Bedrooms
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sort order.
+	column 'Bedrooms Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 67c2638d-7a62-5120-b40e-8d16333b1b04
+		summarizeBy: none
+		sourceColumn: Bedrooms Order
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Listings in the group.
+	column 'Listing Count'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 38711181-1706-5e78-ac25-cd39cc04ed42
+		summarizeBy: none
+		sourceColumn: Listing Count
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Median asking rent per month, QAR.
+	column 'Median Rent QAR'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 8c68b1f5-a2bd-5ce0-9876-f849a0ad335b
+		summarizeBy: none
+		sourceColumn: Median Rent QAR
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Median size, m².
+	column 'Median Size m2'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 1886e138-225a-513e-ab67-a38df82489e6
+		summarizeBy: none
+		sourceColumn: Median Size m2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Rents = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "rents.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Area", type text}, {"Area (Arabic)", type text}, {"Home", type text}, {"Bedrooms", type text}, {"Bedrooms Order", Int64.Type}, {"Listing Count", Int64.Type}, {"Median Rent QAR", type number}, {"Median Size m2", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,157 @@
+/// Calendar, one row per day, full years. Marked as the date table. Month Complete and Like Month drive every year-on-year measure.
+table Date
+	lineageTag: 386a76f3-5433-5737-a2f8-a389ee780d88
+	dataCategory: Time
+
+	/// Calendar date. Related to every dated fact.
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: 15accada-d910-5173-aae1-6df796d9a41a
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calendar year.
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: e673804c-8324-549d-9591-63620b7bc171
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Q1 to Q4.
+	column Quarter
+		dataType: string
+		lineageTag: b25caaa9-5d99-5027-89c3-d0b3ebfcdb61
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	/// e.g. 2026 Q3.
+	column 'Year Quarter'
+		dataType: string
+		sortByColumn: 'Year Quarter Order'
+		lineageTag: b60a5127-28e7-5f5e-a4f0-83804fe15a5b
+		summarizeBy: none
+		sourceColumn: Year Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sort order.
+	column 'Year Quarter Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbedd4c4-c813-53f5-a643-6d26a66875f9
+		summarizeBy: none
+		sourceColumn: Year Quarter Order
+
+		annotation SummarizationSetBy = Automatic
+
+	/// First day of the quarter; use on trend axes.
+	column 'Quarter Start'
+		dataType: dateTime
+		formatString: yyyy
+		lineageTag: 6cd22ffb-283e-5aaf-b8d2-c71ca1ca763e
+		summarizeBy: none
+		sourceColumn: Quarter Start
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Jan to Dec.
+	column Month
+		dataType: string
+		sortByColumn: 'Month No'
+		lineageTag: 4f9a549e-19eb-5e55-9516-308e8fcf8cbc
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 to 12.
+	column 'Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97ee3a9f-8b70-5c99-9080-b25ecaf965cf
+		summarizeBy: none
+		sourceColumn: Month No
+
+		annotation SummarizationSetBy = Automatic
+
+	/// e.g. Sep 2026.
+	column 'Month Year'
+		dataType: string
+		sortByColumn: 'Year Month Order'
+		lineageTag: 2c3fa078-2f37-549e-8d62-800e42575b27
+		summarizeBy: none
+		sourceColumn: Month Year
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sort order.
+	column 'Year Month Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3a5d3f23-6f52-544c-a25e-ffebe241199d
+		summarizeBy: none
+		sourceColumn: Year Month Order
+
+		annotation SummarizationSetBy = Automatic
+
+	/// First day of the month.
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: bb45abfc-da55-5c4e-99c3-e5ba0d1ff9a2
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = Automatic
+
+	/// True when the data covers the whole month: false for Jul 2020 (data starts 5 Jul), Dec 2026 (to date) and every month with a missing weekly report.
+	column 'Month Complete'
+		dataType: boolean
+		lineageTag: edfaecbd-4a88-50a9-ac37-fe505a15fca6
+		summarizeBy: none
+		sourceColumn: Month Complete
+
+		annotation SummarizationSetBy = Automatic
+
+	/// True when this month and the same month a year earlier are both complete. Year-on-year measures use only these months.
+	column 'Like Month'
+		dataType: boolean
+		lineageTag: 65712a61-c691-5b01-9121-76333c926a5a
+		summarizeBy: none
+		sourceColumn: Like Month
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The like months of this row's year in words, for labels.
+	column 'Like Months Text'
+		dataType: string
+		lineageTag: 426fd9d3-411f-5da5-9be3-6787fb95b6c1
+		summarizeBy: none
+		sourceColumn: Like Months Text
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"Year Quarter", type text}, {"Year Quarter Order", Int64.Type}, {"Quarter Start", type date}, {"Month", type text}, {"Month No", Int64.Type}, {"Month Year", type text}, {"Year Month Order", Int64.Type}, {"Month Start", type date}, {"Month Complete", type logical}, {"Like Month", type logical}, {"Like Months Text", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,45 @@
+Checker,Group,Method,Method Kind,Test Count,Median Error %,Within 10 %,Inside 80% Range %
+Sale price,All,gradient boosting (ours),Our model,5252,14.8,34.0,79.7
+Sale price,All,district median,Simple median,5252,16.1,33.0,
+Sale price,All,hedonic regression,Other method,5252,16.0,32.9,
+Sale price,Commercial,gradient boosting (ours),Our model,91,27.9,20.9,85.7
+Sale price,Commercial,district median,Simple median,91,29.1,14.3,
+Sale price,Commercial,hedonic regression,Other method,91,28.8,16.5,
+Sale price,Land,gradient boosting (ours),Our model,2095,12.1,42.2,81.1
+Sale price,Land,district median,Simple median,2095,12.1,42.5,
+Sale price,Land,hedonic regression,Other method,2095,10.4,48.7,
+Sale price,Several homes on one plot,gradient boosting (ours),Our model,155,12.6,34.2,77.4
+Sale price,Several homes on one plot,district median,Simple median,155,16.1,34.2,
+Sale price,Several homes on one plot,hedonic regression,Other method,155,14.8,34.8,
+Sale price,Residential buildings,gradient boosting (ours),Our model,245,25.5,18.8,80.8
+Sale price,Residential buildings,district median,Simple median,245,25.6,19.2,
+Sale price,Residential buildings,hedonic regression,Other method,245,26.3,19.2,
+Sale price,Single homes,gradient boosting (ours),Our model,2666,18.5,29.5,78.4
+Sale price,Single homes,district median,Simple median,2666,20.5,27.3,
+Sale price,Single homes,hedonic regression,Other method,2666,22.9,22.3,
+Flat price,All,gradient boosting (ours),Our model,864,16.0,36.1,74.4
+Flat price,All,district median,Simple median,864,20.5,28.4,
+Monthly rent,All,gradient boosting (ours),Our model,5846,10.3,48.8,83.3
+Monthly rent,All,simple median,Simple median,5846,14.3,38.0,
+Monthly rent,"flat, 0 bed",gradient boosting (ours),Our model,307,14.5,36.8,74.3
+Monthly rent,"flat, 0 bed",simple median,Simple median,307,20.0,31.3,
+Monthly rent,"flat, 1 bed",gradient boosting (ours),Our model,1262,9.0,54.8,83.3
+Monthly rent,"flat, 1 bed",simple median,Simple median,1262,9.5,51.2,
+Monthly rent,"flat, 2 bed",gradient boosting (ours),Our model,2204,10.0,50.0,84.7
+Monthly rent,"flat, 2 bed",simple median,Simple median,2204,15.8,32.2,
+Monthly rent,"flat, 3 bed",gradient boosting (ours),Our model,794,9.8,51.3,87.8
+Monthly rent,"flat, 3 bed",simple median,Simple median,794,12.5,42.9,
+Monthly rent,"flat, 4 bed",gradient boosting (ours),Our model,79,16.1,32.9,87.3
+Monthly rent,"flat, 4 bed",simple median,Simple median,79,38.5,11.4,
+Monthly rent,"villa, 3 bed",gradient boosting (ours),Our model,204,11.2,45.1,76.5
+Monthly rent,"villa, 3 bed",simple median,Simple median,204,12.7,38.2,
+Monthly rent,"villa, 4 bed",gradient boosting (ours),Our model,423,10.1,49.6,85.1
+Monthly rent,"villa, 4 bed",simple median,Simple median,423,12.8,41.6,
+Monthly rent,"villa, 5+ bed",gradient boosting (ours),Our model,466,14.7,35.2,77.0
+Monthly rent,"villa, 5+ bed",simple median,Simple median,466,21.4,28.5,
+Monthly rent,Doha,gradient boosting (ours),Our model,3676,11.5,44.7,82.0
+Monthly rent,Doha,simple median,Simple median,3676,16.3,34.5,
+Monthly rent,Lusail,gradient boosting (ours),Our model,1441,8.1,59.6,87.2
+Monthly rent,Lusail,simple median,Simple median,1441,10.5,47.8,
+Monthly rent,The Pearl,gradient boosting (ours),Our model,617,9.0,53.8,88.3
+Monthly rent,The Pearl,simple median,Simple median,617,15.0,37.8,

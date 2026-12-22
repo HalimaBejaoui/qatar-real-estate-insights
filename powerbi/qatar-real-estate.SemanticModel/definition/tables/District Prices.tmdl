@@ -1,0 +1,86 @@
+/// Median price per m² over the last 36 months: the 10 busiest districts of each type, at least 20 sales each.
+table 'District Prices'
+	lineageTag: 19601ff5-4398-524d-a220-b5dc9a0e6eb6
+
+	/// District.
+	column District
+		dataType: string
+		lineageTag: 6a8a8ca1-ac06-59dc-93ae-a9832de125af
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	/// المنطقة
+	column 'District (Arabic)'
+		dataType: string
+		lineageTag: 8aaa0010-c985-5cb1-a9a8-278bee29acf2
+		summarizeBy: none
+		sourceColumn: District (Arabic)
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Related to Municipality.
+	column Municipality
+		dataType: string
+		isHidden
+		lineageTag: 1472b6af-1164-53e3-b096-8b43aa9b118b
+		summarizeBy: none
+		sourceColumn: Municipality
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Related to Segment.
+	column 'Segment Key'
+		dataType: string
+		isHidden
+		lineageTag: 51e6246e-52b0-59c4-b114-11b093c0f4c7
+		summarizeBy: none
+		sourceColumn: Segment Key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sales in the 36 months.
+	column 'Deal Count'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 60ca0965-2eb7-5593-bd6f-a71dd073a0a3
+		summarizeBy: none
+		sourceColumn: Deal Count
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Median QAR per m².
+	column 'Median Price m2'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 0bff490a-3b77-52a8-8ac4-ee8f9e5e39ed
+		summarizeBy: none
+		sourceColumn: Median Price m2
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Median plot size, m².
+	column 'Median Size m2'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: dbb2ce3c-d52f-5ac5-b4a5-40b7c1a43338
+		summarizeBy: none
+		sourceColumn: Median Size m2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'District Prices' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "district_prices.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"District", type text}, {"District (Arabic)", type text}, {"Municipality", type text}, {"Segment Key", type text}, {"Deal Count", Int64.Type}, {"Median Price m2", type number}, {"Median Size m2", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,46 @@
+/// Dates of the data in this model.
+table 'Refresh Info'
+	lineageTag: 0dec21b2-0a32-547a-baf3-7f5558c90561
+	isHidden
+
+	/// Last registered sale in the data.
+	column 'Last Sale Date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 1c482772-2f28-5b31-8087-c31ff0b63d21
+		summarizeBy: none
+		sourceColumn: Last Sale Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Property Finder capture date.
+	column 'Listings Date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 77960885-153a-5163-bea0-9e5b8048a8a5
+		summarizeBy: none
+		sourceColumn: Listings Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// First registered sale in the data.
+	column 'First Sale Date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: e77f4026-26ec-5072-9691-453a053c783d
+		summarizeBy: none
+		sourceColumn: First Sale Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Refresh Info' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "refresh_info.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Last Sale Date", type date}, {"Listings Date", type date}, {"First Sale Date", type date}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

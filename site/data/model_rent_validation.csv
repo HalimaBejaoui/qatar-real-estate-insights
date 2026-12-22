@@ -1,0 +1,25 @@
+group,method,listings,median_abs_error_pct,within_10pct,within_20pct,median_bias_pct,inside_80pct_range,median_range_width_pct
+all,gradient boosting (ours),5846,10.3,48.8,76.7,0.3,83.3,56.8
+all,simple median,5846,14.3,38.0,63.4,-0.3,,
+"flat, 0 bed",gradient boosting (ours),307,14.5,36.8,62.9,0.7,74.3,75.0
+"flat, 0 bed",simple median,307,20.0,31.3,54.1,-4.3,,
+"flat, 1 bed",gradient boosting (ours),1262,9.0,54.8,79.0,0.7,83.3,53.7
+"flat, 1 bed",simple median,1262,9.5,51.2,73.9,-0.0,,
+"flat, 2 bed",gradient boosting (ours),2204,10.0,50.0,80.9,0.5,84.7,53.7
+"flat, 2 bed",simple median,2204,15.8,32.2,61.6,0.0,,
+"flat, 3 bed",gradient boosting (ours),794,9.8,51.3,80.7,-1.8,87.8,64.1
+"flat, 3 bed",simple median,794,12.5,42.9,70.3,-3.9,,
+"flat, 4 bed",gradient boosting (ours),79,16.1,32.9,55.7,2.2,87.3,108.9
+"flat, 4 bed",simple median,79,38.5,11.4,27.8,-28.0,,
+"villa, 3 bed",gradient boosting (ours),204,11.2,45.1,71.1,-2.9,76.5,56.3
+"villa, 3 bed",simple median,204,12.7,38.2,60.3,-4.8,,
+"villa, 4 bed",gradient boosting (ours),423,10.1,49.6,76.6,0.8,85.1,65.0
+"villa, 4 bed",simple median,423,12.8,41.6,65.7,2.1,,
+"villa, 5+ bed",gradient boosting (ours),466,14.7,35.2,62.0,4.9,77.0,62.4
+"villa, 5+ bed",simple median,466,21.4,28.5,47.9,0.0,,
+Doha,gradient boosting (ours),3676,11.5,44.7,72.1,-0.4,82.0,63.9
+Doha,simple median,3676,16.3,34.5,58.8,-2.5,,
+Lusail,gradient boosting (ours),1441,8.1,59.6,87.1,1.6,87.2,47.9
+Lusail,simple median,1441,10.5,47.8,75.1,1.6,,
+The Pearl,gradient boosting (ours),617,9.0,53.8,83.0,-0.1,88.3,66.8
+The Pearl,simple median,617,15.0,37.8,64.2,-4.6,,

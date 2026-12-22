@@ -1,0 +1,97 @@
+/// Gross rental yield from Property Finder asking prices of ready homes (17 Dec 2026): 12 x median monthly rent per m² / median asking price per m², by area and home type, 20+ rent and 20+ sale listings. Before costs, vacancy and service charges.
+table 'Rental Yield'
+	lineageTag: e699a97e-4015-574e-bb6f-8f7687282016
+
+	/// Area, or All Qatar.
+	column Area
+		dataType: string
+		lineageTag: 4c84be4e-afbe-5e74-a680-44d8b4f61455
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	/// المنطقة
+	column 'Area (Arabic)'
+		dataType: string
+		lineageTag: e2c550a6-bf87-5f21-8fa7-f19e2da154dc
+		summarizeBy: none
+		sourceColumn: Area (Arabic)
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Flat or villa.
+	column Home
+		dataType: string
+		lineageTag: c2b71955-658a-51b0-9ee0-40262ecf49e7
+		summarizeBy: none
+		sourceColumn: Home
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rent listings behind the median.
+	column 'Rent Listings'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 3dc4b678-7259-5b90-adba-e20f5c7d0056
+		summarizeBy: none
+		sourceColumn: Rent Listings
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sale listings behind the median.
+	column 'Sale Listings'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 9c507fd7-a834-5756-a3c3-3e775e10a5c2
+		summarizeBy: none
+		sourceColumn: Sale Listings
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Median asking rent per m² per month, QAR.
+	column 'Median Rent per m2'
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 7687b3c0-975f-51cf-af30-fd8d3304bb13
+		summarizeBy: none
+		sourceColumn: Median Rent per m2
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Median asking price per m², QAR.
+	column 'Median Price per m2'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 6d79c3fc-3855-5d98-b52c-8b0648cb1d53
+		summarizeBy: none
+		sourceColumn: Median Price per m2
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Annual rent / price.
+	column 'Gross Yield'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 76f7dea0-bc1c-5457-92a2-bf43d2ccc34c
+		summarizeBy: none
+		sourceColumn: Gross Yield
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rental Yield' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "rental_yield.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Area", type text}, {"Area (Arabic)", type text}, {"Home", type text}, {"Rent Listings", Int64.Type}, {"Sale Listings", Int64.Type}, {"Median Rent per m2", type number}, {"Median Price per m2", type number}, {"Gross Yield", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

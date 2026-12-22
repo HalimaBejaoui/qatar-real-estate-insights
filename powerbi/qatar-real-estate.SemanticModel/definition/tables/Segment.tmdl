@@ -1,0 +1,77 @@
+/// Property types and their three executive groups.
+table Segment
+	lineageTag: 3fba66da-e78a-5254-9586-f32ee50b19a8
+
+	/// Type key.
+	column 'Segment Key'
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: d9df54c2-5304-5666-8404-0f034a98d4a4
+		summarizeBy: none
+		sourceColumn: Segment Key
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Property type.
+	column Segment
+		dataType: string
+		sortByColumn: 'Segment Order'
+		lineageTag: c7e8d154-81fe-596b-8d49-bb11868fc88c
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	/// نوع العقار
+	column 'Segment (Arabic)'
+		dataType: string
+		lineageTag: 24b6ca0d-0e26-5517-a66a-fdc06f916d1c
+		summarizeBy: none
+		sourceColumn: Segment (Arabic)
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sort order.
+	column 'Segment Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1ff44a82-eafd-5cef-a425-8b3808dd2a30
+		summarizeBy: none
+		sourceColumn: Segment Order
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Land, Homes, or Buildings and commercial.
+	column 'Type Group'
+		dataType: string
+		sortByColumn: 'Type Group Order'
+		lineageTag: 06bbdd7f-c9cf-553f-bf30-c800e1bd2be3
+		summarizeBy: none
+		sourceColumn: Type Group
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sort order.
+	column 'Type Group Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 785b1b62-dcec-5d96-a8eb-43d87edc7b12
+		summarizeBy: none
+		sourceColumn: Type Group Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Segment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "segment.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Segment Key", type text}, {"Segment", type text}, {"Segment (Arabic)", type text}, {"Segment Order", Int64.Type}, {"Type Group", type text}, {"Type Group Order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

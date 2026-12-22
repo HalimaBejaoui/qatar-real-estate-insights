@@ -1,0 +1,192 @@
+property_type_ar,property_group,segment,rows
+أرض فضاء,land,land,15667
+بيت للسكن,house,single_home,3108
+فيلا,villa,single_home,3025
+مسكن,house,single_home,2727
+فيلا من طابقين وملحق,villa,single_home,1510
+عمارة سكنية,residential_building,residential_building,904
+مسكن شعبي,house,single_home,464
+فيلتان متلاصقتان,villas_multiple,multi_home,364
+فيلا وملحق خارجي,villa,single_home,250
+فيلا من طابقين,villa,single_home,211
+فيلا طابقين و ملحق,villa,single_home,208
+فيلا طابقين و ملحق و مجلس,villa,single_home,147
+مجمع سكني,residential_building,residential_building,138
+فيلا وملاحق,villa,single_home,124
+فيلتان منفصلتان,villas_multiple,multi_home,103
+فيلتان متلاصقتان وملحق,villas_multiple,multi_home,89
+فيلا وملحق,villa,single_home,87
+محلات تجارية,commercial,commercial,79
+فيلتان متلاصقتان وملحق لكل فيلا,villas_multiple,multi_home,72
+فيلا من طابقين و ملحق,villa,single_home,61
+فيلا دور أرضي وملحق,villa,single_home,61
+بيتين للسكن,house,single_home,60
+مسكن مجاني,house,single_home,60
+فيلا من طابقين وملحق + بنت هاوس,villa,single_home,50
+عمارة تجارية,commercial,commercial,48
+مبنى تجاري,commercial,commercial,41
+مجمع فلل,villas_multiple,multi_home,38
+فيلا من طابقين وملاحق,villa,single_home,36
+مبنى سكني,residential_building,residential_building,28
+عمارة سكنية ومحلات,mixed_use,commercial,26
+قسيمة سكنية,land,land,26
+برج سكني,residential_building,residential_building,24
+فيلا من طابقين ومجلس,villa,single_home,23
+بيوت سكنية,house,single_home,22
+فيلا من دور أرضي,villa,single_home,19
+عمارة سكنية ومحلات تجارية,mixed_use,commercial,19
+فيلتان منفصلتان وملحقان,villas_multiple,multi_home,17
+مبنى إداري وتجاري,commercial,commercial,16
+فيلا من طابقين وملحق ومجلس وبنت هاوس,villa,single_home,15
+محل تجاري,commercial,commercial,15
+قصر,villa,single_home,14
+فلل سكنية,villas_multiple,multi_home,14
+مجلس,other,other,14
+مسكن شعبي ومجلس,house,single_home,13
+عمارة سكنية ومحل تجاري,mixed_use,commercial,13
+أربعة فلل من دورين,villas_multiple,multi_home,13
+فيلتان وملحقان,villas_multiple,multi_home,13
+مسكن شعبي وملحق,house,single_home,13
+فيلتان,villas_multiple,multi_home,12
+فيلتان متلاصقتان وفيلا منفصلة,villas_multiple,multi_home,12
+حوطة,other,other,12
+ثلاث فلل وملاحق,villas_multiple,multi_home,12
+برج,residential_building,residential_building,12
+عمارة تجارية سكنية ومحلات تجارية,mixed_use,commercial,12
+فيلا ومجلس,villa,single_home,11
+ثلاثة فلل,villas_multiple,multi_home,11
+عمارة تجارية وإدارية,commercial,commercial,10
+مبنى سكني وتجاري,mixed_use,commercial,10
+مبني تجاري وسكني,mixed_use,commercial,10
+فندق,commercial,commercial,9
+مبنى تجارى سكني,mixed_use,commercial,9
+فيلا + بنت هاوس,villa,single_home,8
+أربع فلل سكنية,villas_multiple,multi_home,8
+فيلتان منفصلتان وملحق,villas_multiple,multi_home,7
+فيلتان من طابقين,villas_multiple,multi_home,7
+مبنى مكاتب تجارية,commercial,commercial,7
+مسكن شعبي وملحق خارجي,house,single_home,7
+شقق فندقية,mixed_use,commercial,7
+أربع فلل كل فلتين متلاصقتين وملحق لكل فيلا,villas_multiple,multi_home,7
+مبنى إداري,commercial,commercial,7
+مجلس وملحقاته,other,other,7
+بيت للسكن وملاحق,house,single_home,6
+عمارة إدارية ومحلات تجارية,commercial,commercial,6
+عمارة سكنية وتجارية,mixed_use,commercial,6
+بيت للسكن ومحلات تجارية,mixed_use,commercial,6
+فيلا من دورين وبنت هاوس,villa,single_home,6
+محطة بترول,commercial,commercial,6
+بيوت سكنية ومحلات,mixed_use,commercial,5
+ست فلل سكنية,villas_multiple,multi_home,5
+مسكن شعبي من طابقين وملحق,house,single_home,5
+محلات تجارية ومكاتب إدارية,commercial,commercial,5
+مبنى وساحة سماوي,other,other,5
+اربعة بيوت سكنية,house,single_home,5
+عمارة تجارية سكنية,mixed_use,commercial,5
+بناء قائم,other,other,5
+مسكن شعبي ومجلس خارجي وملحقاته,house,single_home,5
+مبنى خدمات,other,other,5
+فيلتان متلاصقتان من طابق ارضي+ملحق لكل فيلا,villas_multiple,multi_home,5
+قسيمة,land,land,4
+مجمع تجاري سكني,mixed_use,commercial,4
+فيلا من طابق أرضي,villa,single_home,4
+فيلتان من دور أرضي,villas_multiple,multi_home,4
+مسكن شعبي ومجلس خارجي,house,single_home,4
+مجمع عمارات,residential_building,residential_building,3
+محلات تجارية وشقق,mixed_use,commercial,3
+أربعة عشر فيلا كل فلتين متلاصقتين,villas_multiple,multi_home,3
+إثنتي عشرة فيلا كل فلتين متلاصقتين,villas_multiple,multi_home,3
+برجين,residential_building,residential_building,3
+فيلتان من طابقين ومجلس,villas_multiple,multi_home,3
+فيلتين,villas_multiple,multi_home,3
+عمارة من مكاتب إدارية,commercial,commercial,3
+مجمع تجاري,commercial,commercial,3
+مجمع تجاري إداري,commercial,commercial,3
+فيلا من دور أرضي وملاحق,villa,single_home,3
+فيلتان وملحقاتهما,villas_multiple,multi_home,3
+فيلا وملحقان,villa,single_home,3
+عمارة إدارية ومحلات,commercial,commercial,3
+مجمع من خمسة فلل سكنية,villas_multiple,multi_home,2
+مبنى مكاتب,commercial,commercial,2
+قصر وملحقاته,villa,single_home,2
+مجمع مكاتب,commercial,commercial,2
+مبانى من شقق,residential_building,residential_building,2
+مباني,residential_building,residential_building,2
+عمارتين,residential_building,residential_building,2
+فرن آلي,commercial,commercial,2
+فيلا وبيت للسكن,villa,single_home,2
+عمارةسكنية,residential_building,residential_building,2
+بيت للسكن من دورين,house,single_home,2
+بيت للسكن ومحل تجاري,mixed_use,commercial,2
+عشرون فيلا كل فلتين متلاصقتين,villas_multiple,multi_home,2
+سوق تجاري,commercial,commercial,2
+دكان وغرفة,commercial,commercial,2
+أربع فلل وملحق,villas_multiple,multi_home,2
+بيوت سكنية ومحلات تجارية,mixed_use,commercial,2
+عمارة سكنية وبيتين,residential_building,residential_building,2
+عمارة ادارية ومحلات تجارية وشقق سكنية,mixed_use,commercial,2
+ملحق خارجي,other,other,2
+مبنى تجاري سكني,mixed_use,commercial,2
+كراج للسيارات,commercial,commercial,2
+فيلا وقبو وملحق,villa,single_home,2
+فيلتان متصلتان,villas_multiple,multi_home,2
+سكن,house,single_home,1
+ستة عشر فيلا كل فلتين متلاصقتين,villas_multiple,multi_home,1
+عمارة ادارية ومحلات,commercial,commercial,1
+عمارة إدارية سكنية,mixed_use,commercial,1
+عمارة تجاريه,commercial,commercial,1
+عمارة سكنية و محلات تجارية ودور للسكن,mixed_use,commercial,1
+ثمانية فلل سكنية,villas_multiple,multi_home,1
+حديقة,other,other,1
+شقق فندقية ومحلات تجارية ومكاتب,mixed_use,commercial,1
+بيوت سكنية ومحل تجاري,mixed_use,commercial,1
+بيوت سكنية ومخازن,mixed_use,commercial,1
+تجاري,commercial,commercial,1
+إثنان وعشرون فيلا كل فلتين متلاصقتين,villas_multiple,multi_home,1
+أرض فضاء ومجلس,land,land,1
+بيت للسكن ومجلس,house,single_home,1
+بيت للسكن ومطعم,mixed_use,commercial,1
+بيتان للسكن ومحل تجاري,mixed_use,commercial,1
+أراضي متعددة الأستخدام,land,land,1
+شقق سكنية ومعرض تجارى,mixed_use,commercial,1
+ثلاثة فلل وملحق,villas_multiple,multi_home,1
+خمس فلل وملحق,villas_multiple,multi_home,1
+حوطة ومحل تجاري,commercial,commercial,1
+فلتين,villas_multiple,multi_home,1
+فلتان متلاصقتان,villas_multiple,multi_home,1
+فلتان من طابقين ومجلس,villas_multiple,multi_home,1
+فيلا قبو ارضي اول طابق,villa,single_home,1
+فيلا من ثلاث طوابق,villas_multiple,multi_home,1
+فيلا من طابق أرضي و ملحق و مجلس,villa,single_home,1
+فيلتين متلاصقتين,villas_multiple,multi_home,1
+فيلتان من طابقين وملحق,villas_multiple,multi_home,1
+فيلتان متلاصقتان وملحق خارجي ومجلس خارجي لكل فيلا,villas_multiple,multi_home,1
+فيلتان متلاصقتان وفيلا منفصلة وملحق لكل فيلا,villas_multiple,multi_home,1
+فيلا ومجلس وغرفة حارس,villa,single_home,1
+فيلا ومجلس وغرفة,villa,single_home,1
+عمارتين سكنيتين,residential_building,residential_building,1
+عماره سكنيه,residential_building,residential_building,1
+عمارة سكنية+عمارة تجارية,mixed_use,commercial,1
+فلتين منفصلتين,villas_multiple,multi_home,1
+فلتان منفصلتان وملحق,villas_multiple,multi_home,1
+فلتان منفصلتان وملحق ومجلس,villas_multiple,multi_home,1
+كراج لتصليح السيارات,commercial,commercial,1
+قسيمة تجارية,land,land,1
+فيلتين منفصلتين,villas_multiple,multi_home,1
+مبنى اداري سكني,mixed_use,commercial,1
+مجلسين وملحقاتهما,other,other,1
+مبني,other,other,1
+مبني تجاري وإداري,commercial,commercial,1
+مبنى من دورين ومحلات تجارية,commercial,commercial,1
+مبنى من دورين,other,other,1
+مجمع من خمسة فلل,villas_multiple,multi_home,1
+محلات تجارية وشقق سكنية,mixed_use,commercial,1
+محطة بترول وملحقات,commercial,commercial,1
+مدرسة,other,other,1
+محلات تجارية وشقق سكنية وبيت للسكن,mixed_use,commercial,1
+مسجد وبيت إمام,house,single_home,1
+مزرعة,other,other,1
+معارض,commercial,commercial,1
+معرض,commercial,commercial,1
+مكاتب إدارية,commercial,commercial,1
+مكاتب تجارية,commercial,commercial,1

@@ -1,0 +1,95 @@
+/// Fair-price and fair-rent checker tested on data it never learned from, next to simple methods.
+table 'Model Accuracy'
+	lineageTag: a896462f-fb67-5845-99b3-7df86c602751
+
+	/// Sale price, Flat price or Monthly rent.
+	column Checker
+		dataType: string
+		lineageTag: 316ee3ec-4bc0-5645-9706-b20c8108eee3
+		summarizeBy: none
+		sourceColumn: Checker
+
+		annotation SummarizationSetBy = Automatic
+
+	/// All, or a type, bedroom group or area.
+	column Group
+		dataType: string
+		lineageTag: 47f8b842-d746-55f1-b7b8-b72512dccd8a
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Method name.
+	column Method
+		dataType: string
+		lineageTag: baa406e4-167d-5735-9dad-3f793c336490
+		summarizeBy: none
+		sourceColumn: Method
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Our model, Simple median or Other method.
+	column 'Method Kind'
+		dataType: string
+		lineageTag: d317e7a0-b657-5cc3-b4d2-c52619fdf8de
+		summarizeBy: none
+		sourceColumn: Method Kind
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sales or listings tested.
+	column 'Test Count'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 34adc7df-1dd6-54a2-ad5d-c885904bf8e7
+		summarizeBy: none
+		sourceColumn: Test Count
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Half of estimates were closer than this.
+	column 'Median Error %'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 86c32c0a-bb67-5fa3-ae01-36d240431f19
+		summarizeBy: none
+		sourceColumn: Median Error %
+
+		annotation SummarizationSetBy = Automatic
+
+	/// % of estimates within 10%.
+	column 'Within 10 %'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 6d77de53-809d-5bb0-a04a-803cc5ea4acc
+		summarizeBy: none
+		sourceColumn: Within 10 %
+
+		annotation SummarizationSetBy = Automatic
+
+	/// % of real prices inside the 80% range.
+	column 'Inside 80% Range %'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: a53ff99f-f7db-56dc-ae77-c7a70cf73cb9
+		summarizeBy: none
+		sourceColumn: Inside 80% Range %
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Model Accuracy' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "model_accuracy.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Checker", type text}, {"Group", type text}, {"Method", type text}, {"Method Kind", type text}, {"Test Count", Int64.Type}, {"Median Error %", type number}, {"Within 10 %", type number}, {"Inside 80% Range %", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

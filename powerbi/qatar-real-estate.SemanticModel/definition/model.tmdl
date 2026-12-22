@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder", "Date", "Sales Monthly", "Segment", "Municipality", "Price Index", "District Prices", "District Activity", "Flats by District", "Rents", "Rental Yield", "Coverage", "Model Accuracy", "Refresh Info", "_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Date
+ref table 'Sales Monthly'
+ref table Segment
+ref table Municipality
+ref table 'Price Index'
+ref table 'District Prices'
+ref table 'District Activity'
+ref table 'Flats by District'
+ref table Rents
+ref table 'Rental Yield'
+ref table Coverage
+ref table 'Model Accuracy'
+ref table 'Refresh Info'
+ref table _Measures
+
+ref cultureInfo en-US

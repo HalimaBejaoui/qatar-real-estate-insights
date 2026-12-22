@@ -1,0 +1,15 @@
+# Raw downloads and cleaned tables (re-created by src/collect.py and src/clean.py;
+# the manifest and lookups in data/meta are tracked)
+data/raw/
+data/clean/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Property Finder listings file (not published)
+data/property finder/
+
+# Trained models (rebuilt by src/model_sales.py and src/model_rent.py)
+models/

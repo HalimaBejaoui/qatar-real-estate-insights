@@ -1,0 +1,105 @@
+/// Deals and value in this data against the officially announced totals (press reports).
+table Coverage
+	lineageTag: 31768c8d-89fa-5684-8d93-c0f065f1c483
+
+	/// Year or quarter.
+	column Period
+		dataType: string
+		sortByColumn: 'Period Order'
+		lineageTag: 94472c0a-412b-51e4-a250-6f945c522a71
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Deals announced.
+	column 'Official Deals'
+		dataType: double
+		formatString: #,0
+		lineageTag: 3e1a1e34-f42c-5774-917e-83e5de317351
+		summarizeBy: none
+		sourceColumn: Official Deals
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Registered sales in this data.
+	column 'Deals In Data'
+		dataType: int64
+		formatString: #,0
+		lineageTag: f112a6f3-b4cf-5131-a435-9009fc254157
+		summarizeBy: none
+		sourceColumn: Deals In Data
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Deals in data as % of announced.
+	column 'Deals Coverage %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: cff26059-42e3-5540-b93b-aa056607ec4d
+		summarizeBy: none
+		sourceColumn: Deals Coverage %
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Value announced, QAR bn.
+	column 'Official Value QAR bn'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6413c033-f0ff-5286-bf09-6e795b9ee0db
+		summarizeBy: none
+		sourceColumn: Official Value QAR bn
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Value in this data, QAR bn.
+	column 'Value In Data QAR bn'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5eaef05f-7c50-5041-a44e-645e0a7a9691
+		summarizeBy: none
+		sourceColumn: Value In Data QAR bn
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Value in data as % of announced.
+	column 'Value Coverage %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 14c57684-b130-5c23-b925-d91ba5b1b08e
+		summarizeBy: none
+		sourceColumn: Value Coverage %
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Article with the announced figures.
+	column Source
+		dataType: string
+		lineageTag: 18834227-ede4-56ce-9d76-319bd5507104
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sort order.
+	column 'Period Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fab2ffd3-4451-5c27-b6ea-bb1916d8137b
+		summarizeBy: none
+		sourceColumn: Period Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Coverage = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "coverage.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Period", type text}, {"Official Deals", type number}, {"Deals In Data", Int64.Type}, {"Deals Coverage %", type number}, {"Official Value QAR bn", type number}, {"Value In Data QAR bn", type number}, {"Value Coverage %", type number}, {"Source", type text}, {"Period Order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

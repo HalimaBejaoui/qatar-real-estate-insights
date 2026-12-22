@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "qatar-real-estate"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d0a12e44-9a62-5c38-b8c7-8a231258f0fb"
+  }
+}

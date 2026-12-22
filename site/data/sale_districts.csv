@@ -1,0 +1,138 @@
+district_key,district_en,district_ar,municipality_key,municipality_en,zone_number,n_commercial,n_land,n_multi_home,n_residential_building,n_single_home,usage_commercial,usage_land,usage_multi_home,usage_residential_building,usage_single_home
+الوكير,Al Wukair,الوكير,الوكره,Al Wakra,91.0,0,820,9,0,267,commercial,residential_villas,residential_villas,,residential_villas
+ام قرن,Umm Garn,ام قرن,الظعاين,Al Daayen,70.0,1,301,2,0,311,residential_villas,residential_villas,unknown,,residential_villas
+الوكره,Al Wakra,الوكرة,الوكره,Al Wakra,90.0,10,337,23,19,274,residential_buildings,residential_villas,residential_villas,residential_buildings,residential_villas
+الخور,Al Khor,الخور,الخور والذخيره,Al Khor and Al Thakhira,74.0,10,203,19,3,288,commercial,residential_villas,residential_villas,residential_buildings,residential_villas
+ام صلال علي,Umm Slal Ali,ام صلال علي,ام صلال,Umm Slal,71.0,2,285,4,0,212,residential_villas,residential_villas,residential_villas,,residential_villas
+العب,Al Ebb,العب,الظعاين,Al Daayen,70.0,4,190,5,2,126,commercial,residential_villas,residential_villas,commercial,residential_villas
+جريان جنيحات,Jeryan Jenaihat,جريان جنيحات,الظعاين,Al Daayen,70.0,5,71,0,0,47,residential_villas,unknown,residential_villas,residential_villas,residential_villas
+الخريطيات,Al Kharaitiyat,الخريطيات,ام صلال,Umm Slal,71.0,2,79,15,1,253,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+معيذر,Muaither,معيذر,الريان,Al Rayyan,,0,4,0,0,6,residential_villas,residential_villas,residential_villas,residential_villas,residential_villas
+المطار العتيق,Old Airport,المطار العتيق,الدوحه,Doha,45.0,4,60,5,101,150,residential_buildings,residential_villas,residential_villas,residential_buildings,residential_villas
+الرويس,Al Ruwais,الرويس,الشمال,Al Shamal,79.0,0,163,8,0,40,,residential_villas,residential_villas,,residential_villas
+ام العمد,Umm Al Amad,ام العمد,ام صلال,Umm Slal,71.0,0,46,18,1,98,,unknown,other,residential_villas,residential_villas
+ابا الظلوف,Aba Al Duloof,ابا الظلوف,الشمال,Al Shamal,78.0,0,166,0,0,30,,residential_villas,residential_villas,,residential_villas
+الخيسه,Al Kheesa,الخيسة,الظعاين,Al Daayen,70.0,1,47,2,0,77,commercial,residential_villas,residential_villas,,residential_villas
+الصخامه,Al Sakhama,الصخامة,الظعاين,Al Daayen,70.0,0,161,2,4,94,,residential_villas,residential_villas,residential_villas,residential_villas
+عين خالد,Ain Khaled,عين خالد,الريان,Al Rayyan,56.0,2,107,16,2,126,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+غرافه الريان,Gharrafat Al Rayyan,غرافة الريان,الريان,Al Rayyan,51.0,0,96,1,3,114,,residential_villas,residential_villas,residential_villas,residential_villas
+الريان الجديد,New Al Rayyan,الريان الجديد,الريان,Al Rayyan,53.0,5,37,9,1,154,residential_villas,residential_villas,residential_villas,residential_villas,residential_villas
+سميسمه,Simaisma,سميسمة,الظعاين,Al Daayen,70.0,1,32,1,0,106,commercial,residential_villas,residential_villas,,residential_villas
+الغرافه,Al Gharrafa,الغرافة,الريان,Al Rayyan,51.0,0,97,5,2,99,residential_villas,residential_villas,residential_villas,residential_villas,residential_villas
+مدينه خليفه الجنوبيه,Madinat Khalifa South,مدينة خليفة الجنوبية,الدوحه,Doha,34.0,8,21,1,61,136,commercial,residential_villas,residential_buildings,residential_buildings,residential_villas
+بو هامور,Bu Hamour,بو هامور,الريان,Al Rayyan,56.0,1,80,11,1,109,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+الذخيره,Al Thakhira,الذخيرة,الخور والذخيره,Al Khor and Al Thakhira,75.0,0,116,2,0,62,,residential_villas,residential_villas,,residential_villas
+العزيزيه,Al Aziziya,العزيزية,الريان,Al Rayyan,55.0,12,36,1,0,129,commercial,residential_villas,residential_villas,commercial,residential_villas
+الثمامه 46,Al Thumama 46,الثمامة 46,الدوحه,Doha,46.0,0,205,21,0,148,,residential_villas,residential_villas,,residential_villas
+معيذر 53,Muaither 53,معيذر 53,الريان,Al Rayyan,53.0,9,76,23,4,210,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+نعيجه 44,Nuaija 44,نعيجة 44,الدوحه,Doha,44.0,3,64,6,2,129,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+الوعب,Al Waab,الوعب,الريان,Al Rayyan,55.0,4,73,8,5,32,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+مريخ,Muraikh,مريخ,الريان,Al Rayyan,54.0,0,52,6,2,98,,residential_villas,residential_villas,residential_villas,residential_villas
+ام غويلينه,Umm Ghuwailina,ام غويلينة,الدوحه,Doha,27.0,3,15,0,50,95,commercial,residential_buildings,,residential_buildings,residential_buildings
+ام صلال محمد,Umm Slal Mohammed,ام صلال محمد,ام صلال,Umm Slal,71.0,4,30,6,0,73,unknown,residential_villas,residential_villas,commercial,residential_villas
+السلطه الجديده,New Slata,السلطة الجديدة,الدوحه,Doha,,2,17,2,3,89,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+نجمه,Najma,نجمة,الدوحه,Doha,26.0,11,14,0,34,98,commercial,residential_buildings,,residential_buildings,residential_buildings
+ازغوي,Izghawa,ازغوى,الريان,Al Rayyan,,0,4,0,0,2,,unknown,residential_villas,,residential_villas
+الثمامه 50,Al Thumama 50,الثمامة 50,الدوحه,Doha,50.0,0,229,2,0,76,,residential_villas,residential_villas,,residential_villas
+ام لخبا,Umm Lekhba,ام لخبا,الدوحه,Doha,31.0,4,88,11,3,62,commercial,residential_villas,residential_villas,residential_buildings,residential_villas
+نعيجه,Nuaija,نعيجة,الدوحه,Doha,,1,3,1,0,11,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+ام عبيريه,Umm Ebairiya,ام عبيرية,ام صلال,Umm Slal,71.0,0,51,4,0,75,,residential_villas,residential_villas,,residential_villas
+المشاف,Al Meshaf,المشاف,الوكره,Al Wakra,91.0,1,81,8,0,24,residential_villas,residential_villas,residential_villas,,residential_villas
+معيذر 55,Muaither 55,معيذر 55,الريان,Al Rayyan,55.0,0,63,11,1,159,,residential_villas,residential_villas,residential_villas,residential_villas
+ازغوي 51,Izghawa 51,ازغوى 51,الريان,Al Rayyan,51.0,0,146,1,0,66,,residential_villas,residential_villas,,residential_villas
+فريج بن عمران,Fereej Bin Omran,فريج بن عمران,الدوحه,Doha,37.0,4,15,0,47,54,commercial,residential_buildings,residential_villas,residential_buildings,residential_buildings
+مبيريك,Mebaireek,مبيريك,الريان,Al Rayyan,81.0,0,22,0,0,72,,residential_villas,,,residential_villas
+بو سدره,Bu Sidra,بو سدرة,الريان,Al Rayyan,55.0,3,7,2,0,75,residential_villas,residential_villas,residential_villas,,residential_villas
+المعراض,Al Mearad,المعراض,الريان,Al Rayyan,55.0,0,20,1,0,81,,residential_villas,residential_villas,,residential_villas
+لوعيب,Luaib,لوعيب,الريان,Al Rayyan,54.0,0,78,2,1,44,residential_villas,residential_villas,residential_villas,residential_villas,residential_villas
+حزم المرخيه,Hazm Al Markhiya,حزم المرخية,الدوحه,Doha,67.0,0,16,2,0,71,,residential_villas,residential_villas,,residential_villas
+دحيل,Duhail,دحيل,الدوحه,Doha,30.0,0,28,0,1,53,,residential_villas,residential_villas,residential_villas,residential_villas
+روضه الحمامه,Rawdat Al Hamama,روضة الحمامة,الظعاين,Al Daayen,70.0,0,51,0,0,22,,residential_villas,,,residential_villas
+لعبيب,Leabaib,لعبيب,الظعاين,Al Daayen,70.0,0,18,6,0,44,,residential_villas,residential_villas,,residential_villas
+المنصوره,Al Mansoura,المنصورة,الدوحه,Doha,25.0,1,8,0,40,41,commercial,residential_buildings,residential_buildings,residential_buildings,residential_buildings
+فريج المره,Fereej Al Murra,فريج المرة,الريان,Al Rayyan,55.0,3,6,2,1,57,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+المعموره,Al Maamoura,المعمورة,الريان,Al Rayyan,56.0,0,0,0,0,3,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+لقطيفيه,Leqtaifiya,لقطيفية,الدوحه,Doha,66.0,0,25,4,4,35,,residential_villas,residential_villas,residential_villas,residential_villas
+مدينه الشمال,Madinat Al Shamal,مدينة الشمال,الشمال,Al Shamal,79.0,2,23,0,2,40,commercial,residential_villas,residential_villas,residential_buildings,residential_villas
+اللقطه,Al Luqta,اللقطة,الريان,Al Rayyan,52.0,0,12,1,2,56,,residential_villas,residential_villas,residential_villas,residential_villas
+مدينه خليفه الشماليه,Madinat Khalifa North,مدينة خليفة الشمالية,الدوحه,Doha,32.0,3,2,0,0,46,commercial,residential_villas,residential_villas,,residential_villas
+لوسيل,Lusail,لوسيل,الظعاين,Al Daayen,,0,0,0,0,1,commercial,residential_villas,,residential_buildings,unknown
+الهلال,Al Hilal,الهلال,الدوحه,Doha,42.0,1,7,2,2,28,unknown,residential_villas,residential_villas,residential_villas,residential_villas
+فريج عبد العزيز,Fereej Abdel Aziz,فريج عبد العزيز,الدوحه,Doha,14.0,3,7,0,15,35,commercial,residential_buildings,unknown,residential_buildings,residential_buildings
+روضه الخيل,Rawdat Al Khail,روضة الخيل,الدوحه,Doha,24.0,6,5,0,22,19,commercial,residential_buildings,,residential_buildings,residential_buildings
+الدوحه الجديده,Al Doha Al Jadeeda,الدوحة الجديدة,الدوحه,Doha,15.0,6,7,0,18,35,residential_buildings,residential_buildings,,residential_buildings,residential_buildings
+ام السنيم,Umm Al Seneem,ام السنيم,الريان,Al Rayyan,56.0,0,16,2,0,25,,residential_villas,residential_villas,residential_villas,residential_villas
+عنيزه,Onaiza,عنيزة,الدوحه,Doha,,0,1,0,0,1,,residential_villas,,residential_villas,residential_villas
+نعيجه 43,Nuaija 43,نعيجة 43,الدوحه,Doha,43.0,1,20,1,0,88,commercial,residential_villas,residential_villas,,residential_villas
+فريج بن درهم,Fereej Bin Derhem,فريج بن درهم,الدوحه,Doha,25.0,2,19,0,22,11,commercial,residential_buildings,,residential_buildings,residential_buildings
+المسيله,Al Messila,المسيلة,الدوحه,Doha,36.0,3,1,2,2,15,residential_buildings,residential_villas,residential_villas,residential_buildings,residential_villas
+الثمامه 47,Al Thumama 47,الثمامة 47,الدوحه,Doha,47.0,0,42,8,0,43,,residential_villas,residential_villas,,residential_villas
+الغانم العتيق,Old Al Ghanim,الغانم العتيق,الدوحه,Doha,,0,0,0,1,0,residential_buildings,residential_buildings,,other,residential_buildings
+الغانم العتيق 16,Old Al Ghanim 16,الغانم العتيق 16,الدوحه,Doha,16.0,19,7,0,14,44,commercial,residential_buildings,,residential_buildings,residential_buildings
+روضه اقديم,Rawdat Egdaim,روضة اقديم,الريان,Al Rayyan,51.0,0,26,0,0,8,,residential_villas,,,residential_villas
+فريج كليب,Fereej Kulaib,فريج كليب,الدوحه,Doha,35.0,0,5,1,13,22,,residential_buildings,residential_buildings,residential_buildings,residential_buildings
+بني هاجر,Bani Hajer,بني هاجر,الريان,Al Rayyan,51.0,0,12,0,0,23,,residential_villas,,,residential_villas
+الشيحانيه,Al-Shahaniya,الشيحانية,الريان,Al Rayyan,80.0,0,5,0,0,33,residential_villas,residential_villas,residential_villas,,residential_villas
+المعموره 56,Al Maamoura 56,المعمورة 56,الريان,Al Rayyan,56.0,0,25,13,0,41,,residential_villas,residential_villas,,residential_villas
+لبديع,Lebday,لبديع,الريان,Al Rayyan,52.0,4,13,0,3,17,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+دحل الحمام,Dahl Al Hamam,دحل الحمام,الدوحه,Doha,32.0,1,5,0,0,25,residential_buildings,residential_villas,residential_villas,residential_villas,residential_villas
+بعيا,Baaya,بعيا,الريان,Al Rayyan,54.0,2,4,3,0,17,residential_villas,residential_villas,residential_villas,,residential_villas
+السيليه,Al Sailiya,السيلية,الريان,Al Rayyan,55.0,0,7,0,0,9,,residential_villas,,,residential_villas
+لجبيلات,Lejbailat,لجبيلات,الدوحه,Doha,64.0,0,5,4,0,19,,residential_villas,residential_villas,,residential_villas
+الغانم الجديد,Al Ghanim Al Jadeed,الغانم الجديد,الريان,Al Rayyan,55.0,0,10,0,1,10,residential_villas,residential_villas,,residential_villas,residential_villas
+جريان نجيمه,Jeryan Nejaima,جريان نجيمة,الدوحه,Doha,68.0,0,5,3,0,10,,residential_villas,residential_villas,,residential_villas
+الريان العتيق,Rayan Al-ateeq,الريان العتيق,الريان,Al Rayyan,52.0,1,6,1,0,12,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+فريج المناصير,Fereej Al Manaseer,فريج المناصير,الريان,Al Rayyan,55.0,1,1,0,0,4,commercial,residential_villas,residential_villas,,residential_villas
+فريج السودان 55,Fereej Al Soudan 55,فريج السودان 55,الريان,Al Rayyan,55.0,0,12,0,1,42,,residential_villas,,residential_villas,residential_villas
+الهتمي الجديد,New Al Hitmi,الهتمي الجديد,الدوحه,Doha,37.0,1,2,0,7,20,commercial,residential_villas,residential_villas,residential_buildings,residential_villas
+الثميد,Al Themaid,الثميد,الريان,Al Rayyan,51.0,0,16,0,0,4,,residential_villas,,,residential_villas
+المعموره 43,Al Maamoura 43,المعمورة 43,الدوحه,Doha,43.0,0,8,3,3,36,,residential_villas,residential_villas,residential_villas,residential_villas
+عنيزه 65,Onaiza 65,عنيزة 65,الدوحه,Doha,65.0,0,5,0,0,43,,residential_villas,,,residential_villas
+المرخيه,Al Markhiya,المرخية,الدوحه,Doha,33.0,2,9,2,0,15,commercial,residential_villas,residential_villas,,residential_villas
+السد 38,Al Sadd 38,السد 38,الدوحه,Doha,38.0,4,0,0,23,14,residential_buildings,,,residential_buildings,residential_buildings
+فريج بن محمود 22,Fereej Bin Mahmoud 22,فريج بن محمود 22,الدوحه,Doha,22.0,2,3,0,16,17,commercial,unknown,,residential_buildings,residential_buildings
+بو فسيله,Bu Fasseela,بو فسيلة,ام صلال,Umm Slal,71.0,0,10,0,0,4,,residential_villas,,,residential_villas
+ازغوي 71,Izghawa 71,ازغوى 71,ام صلال,Umm Slal,71.0,0,26,0,0,17,,residential_villas,,,residential_villas
+عنيزه 66,Onaiza 66,عنيزة 66,الدوحه,Doha,66.0,0,5,0,0,31,,residential_villas,,,residential_villas
+لغويريه,Al Ghuwariyah,لغويرية,الخور والذخيره,Al Khor and Al Thakhira,76.0,0,4,0,0,5,,residential_villas,residential_villas,,residential_villas
+السد 39,Al Sadd 39,السد 39,الدوحه,Doha,39.0,2,7,2,14,12,commercial,residential_buildings,residential_villas,residential_buildings,residential_buildings
+نعيجه 41,Nuaija 41,نعيجة 41,الدوحه,Doha,41.0,1,5,1,0,28,commercial,residential_villas,residential_villas,,residential_villas
+جزيره اللؤلؤه,The Pearl Island,جزيرة اللؤلؤة,الدوحه,Doha,,0,1,0,4,29,,residential_villas,,residential_villas,other
+لوسيل 69,Lusail 69,لوسيل 69,الظعاين,Al Daayen,69.0,1,9,0,2,11,commercial,residential_villas,,residential_buildings,residential_villas
+فريج السودان,Fereej Al Soudan,فريج السودان,الريان,Al Rayyan,,0,0,0,0,1,,residential_villas,unknown,,residential_villas
+معيذر الوكير,Muaither Al Wukair,معيذر الوكير,الوكره,Al Wakra,91.0,0,20,0,0,2,,residential_villas,,,residential_villas
+فريج العسيري,Fereej Al Asiri,فريج العسيري,الدوحه,Doha,56.0,0,0,0,0,3,,residential_villas,other,,residential_villas
+المطار,Airport area,المطار,الدوحه,Doha,,0,13,1,0,3,,residential_villas,residential_villas,,residential_villas
+فريج النصر,Fereej Al Nasr,فريج النصر,الدوحه,Doha,39.0,0,1,0,0,6,commercial,residential_villas,residential_villas,residential_villas,residential_villas
+الرفاع,Al Rufaa,الرفاع,الدوحه,Doha,17.0,3,0,0,4,2,commercial,commercial,,residential_buildings,residential_buildings
+مسيمير,Mesaimeer,مسيمير,الريان,Al Rayyan,56.0,1,3,0,0,0,commercial,unknown,,,
+روضه ابا الحيران,Rawdat Abal Heeran,روضة ابا الحيران,الريان,Al Rayyan,53.0,0,3,0,0,8,,residential_villas,,,residential_villas
+الخرايج,Al Kharayej,الخرايج,الدوحه,Doha,69.0,0,0,0,3,0,commercial,residential_buildings,,residential_buildings,
+فريج بن محمود 23,Fereej Bin Mahmoud 23,فريج بن محمود 23,الدوحه,Doha,23.0,3,2,0,10,5,residential_buildings,residential_buildings,,residential_buildings,residential_buildings
+فريج السودان 54,Fereej Al Soudan 54,فريج السودان 54,الريان,Al Rayyan,54.0,0,0,0,3,18,,,,residential_villas,residential_villas
+جليعه,Jelaiah,جليعة,الدوحه,Doha,68.0,0,2,0,0,2,,residential_villas,residential_villas,,residential_villas
+لجمليه,Lijmiliya,لجمليه,الشيحانيه,Al Shahniya,73.0,0,3,0,0,14,,residential_villas,,,residential_villas
+مدينه الكعبان,Madinat Al Kaaban,مدينة الكعبان,الشمال,Al Shamal,77.0,0,4,2,0,6,,residential_villas,residential_villas,,residential_villas
+عفجه معيذر,Afjat Muaither,عفجة معيذر,الوكره,Al Wakra,91.0,0,12,0,0,1,,residential_villas,,,residential_villas
+الغانم العتيق 6,Old Al Ghanim 6,الغانم العتيق 6,الدوحه,Doha,6.0,6,0,0,1,3,commercial,,,commercial,commercial
+المرقاب الجديد,Al Mirqab al jadeed,المرقاب الجديد,الدوحه,Doha,39.0,0,1,0,1,3,other,residential_buildings,,residential_buildings,residential_villas
+مشيرب 13,Msheireb 13,مشيرب 13,الدوحه,Doha,13.0,1,2,0,4,1,commercial,residential_buildings,,residential_buildings,residential_buildings
+المرقاب,Al Mirqab,المرقاب,الدوحه,Doha,18.0,1,0,0,2,0,commercial,commercial,,commercial,
+ام بشر,Umm Besher,أم بشر,الوكره,Al Wakra,91.0,0,7,0,0,2,,residential_villas,,,residential_villas
+امريخ الجنوبي,Amuraikh Al Janoubi,امريخ الجنوبي,الريان,Al Rayyan,,0,3,1,0,6,,residential_villas,residential_villas,,residential_villas
+فريج الاصمخ,Fereej Al Asmakh,فريج الاصمخ,الدوحه,Doha,5.0,2,1,0,0,1,commercial,residential_buildings,,,other
+عنيزه 63,Onaiza 63,عنيزة 63,الدوحه,Doha,63.0,0,0,0,0,6,,,,,residential_villas
+الوجبه,Al Wajbah,الوجبة,الريان,Al Rayyan,53.0,0,0,0,0,3,,residential_villas,,,residential_villas
+براحه الجفيري,Barahat Al Jufairi,براحة الجفيري,الدوحه,Doha,5.0,2,0,0,1,1,commercial,,,other,other
+النصرانيه,Al Nasraniya,النصرانية,الشيحانيه,Al Shahniya,85.0,0,0,0,0,2,,,,,residential_villas
+السلطه,As Salatah,السلطة,الدوحه,Doha,,1,1,0,0,0,commercial,commercial,,commercial,
+روضه الجهانيه,Rawdat Al Jahhaniya,روضة الجهانية,الريان,Al Rayyan,51.0,0,2,0,0,2,,residential_villas,,,residential_villas
+الفروش,Al Froosh,الفروش,ام صلال,Umm Slal,71.0,0,2,0,0,0,,residential_villas,,,
+حاله اوبير,حالة اوبير,حالة اوبير,الظعاين,Al Daayen,70.0,0,3,0,0,0,,residential_villas,,,
+الدفنه 61,Al Dafna 61,الدفنة 61,الدوحه,Doha,61.0,0,0,0,1,0,,,,residential_buildings,
+الشقب,Al Shagub,الشقب,الريان,Al Rayyan,52.0,0,0,0,0,2,,,,,residential_villas
+غار ثعيلب,Jabal Thuaileb,غار ثعيلب,الدوحه,Doha,,1,2,0,0,0,commercial,commercial,,,
+عين سنان,Ain Sinan,عين سنان,الشمال,Al Shamal,77.0,0,1,0,0,0,,residential_villas,,,
+الغشاميه,Al Ghashamia,الغشامية,الشمال,Al Shamal,77.0,0,0,0,0,1,,,,,residential_villas
+اسلطه,Slata,,الدوحه,Doha,,1,0,0,0,0,commercial,,,,
+راس بو عبود 28,Ras Abu Aboud 28,راس بو عبود 28,الدوحه,Doha,28.0,0,1,0,0,0,,residential_buildings,,,

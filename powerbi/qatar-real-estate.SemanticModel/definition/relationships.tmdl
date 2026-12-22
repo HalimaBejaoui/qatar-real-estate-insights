@@ -1,0 +1,27 @@
+relationship 47ca448c-2575-5f4a-be71-aab503842286
+	fromColumn: 'Sales Monthly'.'Month Start'
+	toColumn: Date.Date
+
+relationship a3c6bf50-d7ae-5fa7-86ab-7a952804f291
+	fromColumn: 'Sales Monthly'.'Segment Key'
+	toColumn: Segment.'Segment Key'
+
+relationship a13f7ade-9713-5889-8fee-ac81951fd9b8
+	fromColumn: 'Sales Monthly'.Municipality
+	toColumn: Municipality.Municipality
+
+relationship 5eda82f2-8b5e-531f-a4ea-f6eb513acb74
+	fromColumn: 'Price Index'.'Quarter Start'
+	toColumn: Date.Date
+
+relationship 06363d0e-f118-502e-aa90-99259caf453a
+	fromColumn: 'District Prices'.'Segment Key'
+	toColumn: Segment.'Segment Key'
+
+relationship 9da9e3df-fc18-5445-ae7c-e8e4fde8b3ba
+	fromColumn: 'District Prices'.Municipality
+	toColumn: Municipality.Municipality
+
+relationship cd5bd36a-7b1d-5d7d-8ea0-1f08698118b6
+	fromColumn: 'District Activity'.Municipality
+	toColumn: Municipality.Municipality

@@ -1,0 +1,7 @@
+Segment Key,Segment,Segment (Arabic),Segment Order,Type Group,Type Group Order
+land,Land,أرض,1,Land,1
+single_home,Single homes,مساكن,2,Homes,2
+multi_home,Several homes on one plot,عدة مساكن على قطعة,3,Homes,2
+residential_building,Residential buildings,عمارات سكنية,4,Buildings and commercial,3
+commercial,Commercial,تجاري,5,Buildings and commercial,3
+other,Other,أخرى,6,Buildings and commercial,3

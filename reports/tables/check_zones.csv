@@ -1,0 +1,190 @@
+district_key,district_en,municipality_en,zone_number,zone_match,official_zones,agrees,rows
+الوكير,Al Wukair,Al Wakra,91.0,official,[91],True,2083
+ام قرن,Umm Garn,Al Daayen,70.0,official,"[70, 82, 85, 95]",True,1668
+الوكره,Al Wakra,Al Wakra,90.0,official,[90],True,1439
+الخور,Al Khor,Al Khor and Al Thakhira,74.0,official,[74],True,1319
+ام صلال علي,Umm Slal Ali,Umm Slal,71.0,official,[71],True,1063
+العب,Al Ebb,Al Daayen,70.0,official,"[70, 77]",True,921
+جريان جنيحات,Jeryan Jenaihat,Al Daayen,70.0,official,[70],True,821
+الثمامه,Al Thumama,Doha,,ambiguous,[85],,795
+الخريطيات,Al Kharaitiyat,Umm Slal,71.0,official,[71],True,755
+معيذر,Muaither,Al Rayyan,,ambiguous,,,715
+المطار العتيق,Old Airport,Doha,45.0,official,[45],True,671
+الرويس,Al Ruwais,Al Shamal,79.0,official,[79],True,630
+ام العمد,Umm Al Amad,Umm Slal,71.0,official,[71],True,596
+ابا الظلوف,Aba Al Duloof,Al Shamal,78.0,official,[78],True,570
+الخيسه,Al Kheesa,Al Daayen,70.0,official,[70],True,567
+الصخامه,Al Sakhama,Al Daayen,70.0,official,[70],True,558
+عين خالد,Ain Khaled,Al Rayyan,56.0,official,[56],True,528
+غرافه الريان,Gharrafat Al Rayyan,Al Rayyan,51.0,official,[51],True,517
+الريان الجديد,New Al Rayyan,Al Rayyan,53.0,official,[53],True,517
+سميسمه,Simaisma,Al Daayen,70.0,official,[70],True,505
+الغرافه,Al Gharrafa,Al Rayyan,51.0,official,[51],True,483
+مدينه خليفه الجنوبيه,Madinat Khalifa South,Doha,34.0,official,[34],True,476
+بو هامور,Bu Hamour,Al Rayyan,56.0,official,[56],True,439
+الذخيره,Al Thakhira,Al Khor and Al Thakhira,75.0,official,[75],True,415
+العزيزيه,Al Aziziya,Al Rayyan,55.0,official,[55],True,403
+الثمامه 46,Al Thumama 46,Doha,46.0,number,[46],True,389
+معيذر 53,Muaither 53,Al Rayyan,53.0,number,[53],True,370
+نعيجه 44,Nuaija 44,Doha,44.0,number,[44],True,364
+الوعب,Al Waab,Al Rayyan,55.0,official,"[55, 75, 79]",True,352
+مريخ,Muraikh,Al Rayyan,54.0,official,[54],True,343
+ام غويلينه,Umm Ghuwailina,Doha,27.0,official,"[27, 73, 74, 82]",True,339
+ام صلال محمد,Umm Slal Mohammed,Umm Slal,71.0,official,[71],True,314
+السلطه الجديده,New Slata,Doha,,none,,,308
+نجمه,Najma,Doha,26.0,official,[26],True,308
+ازغوي,Izghawa,Al Rayyan,,ambiguous,,,307
+الثمامه 50,Al Thumama 50,Doha,50.0,number,[50],True,305
+ام لخبا,Umm Lekhba,Doha,31.0,official,[31],True,301
+نعيجه,Nuaija,Doha,,ambiguous,,,300
+ام عبيريه,Umm Ebairiya,Umm Slal,71.0,official,"[71, 82]",True,288
+المشاف,Al Meshaf,Al Wakra,91.0,official,[91],True,272
+معيذر 55,Muaither 55,Al Rayyan,55.0,number,[55],True,242
+ازغوي 51,Izghawa 51,Al Rayyan,51.0,number,[51],True,240
+فريج بن عمران,Fereej Bin Omran,Doha,37.0,official,[37],True,218
+مبيريك,Mebaireek,Al Rayyan,81.0,official,[81],True,206
+بو سدره,Bu Sidra,Al Rayyan,55.0,official,"[55, 73]",True,202
+المعراض,Al Mearad,Al Rayyan,55.0,official,"[55, 80]",True,200
+لوعيب,Luaib,Al Rayyan,54.0,official,[54],True,185
+حزم المرخيه,Hazm Al Markhiya,Doha,67.0,official,[67],True,184
+دحيل,Duhail,Doha,30.0,official,[30],True,175
+روضه الحمامه,Rawdat Al Hamama,Al Daayen,70.0,official,[70],True,174
+لعبيب,Leabaib,Al Daayen,70.0,official,[70],True,168
+المنصوره,Al Mansoura,Doha,25.0,official,[25],True,160
+فريج المره,Fereej Al Murra,Al Rayyan,55.0,official,[55],True,155
+المعموره,Al Maamoura,Al Rayyan,56.0,name,,,155
+لقطيفيه,Leqtaifiya,Doha,66.0,official,[66],True,152
+مدينه الشمال,Madinat Al Shamal,Al Shamal,79.0,official,[79],True,150
+اللقطه,Al Luqta,Al Rayyan,52.0,official,[52],True,145
+مدينه خليفه الشماليه,Madinat Khalifa North,Doha,32.0,official,[32],True,144
+لوسيل,Lusail,Al Daayen,,ambiguous,,,139
+الهلال,Al Hilal,Doha,42.0,official,[42],True,138
+فريج عبد العزيز,Fereej Abdel Aziz,Doha,14.0,official,[14],True,135
+روضه الخيل,Rawdat Al Khail,Doha,24.0,official,[24],True,121
+الدوحه الجديده,Al Doha Al Jadeeda,Doha,15.0,official,[15],True,119
+ام السنيم,Umm Al Seneem,Al Rayyan,56.0,official,[56],True,118
+عنيزه,Onaiza,Doha,,ambiguous,,,116
+نعيجه 43,Nuaija 43,Doha,43.0,number,[43],True,115
+فريج بن درهم,Fereej Bin Derhem,Doha,25.0,official,[25],True,109
+المسيله,Al Messila,Doha,36.0,official,[36],True,107
+اللؤلؤه,The Pearl,Doha,66.0,official,[66],True,101
+الثمامه 47,Al Thumama 47,Doha,47.0,number,[47],True,99
+الغانم العتيق,Old Al Ghanim,Doha,,ambiguous,,,98
+الغانم العتيق 16,Old Al Ghanim 16,Doha,16.0,number,[16],True,93
+فريج بن محمود,Fereej Bin Mahmoud,Doha,,ambiguous,,,92
+السد,Al Sadd,Doha,,ambiguous,,,89
+روضه اقديم,Rawdat Egdaim,Al Rayyan,51.0,official,[51],True,85
+فريج كليب,Fereej Kulaib,Doha,35.0,official,[35],True,84
+بني هاجر,Bani Hajer,Al Rayyan,51.0,official,[51],True,82
+الشيحانيه,Al-Shahaniya,Al Rayyan,80.0,name,[80],True,79
+المعموره 56,Al Maamoura 56,Al Rayyan,56.0,number,[56],True,79
+لبديع,Lebday,Al Rayyan,52.0,official,[52],True,72
+دحل الحمام,Dahl Al Hamam,Doha,32.0,official,[32],True,67
+بعيا,Baaya,Al Rayyan,54.0,official,[54],True,60
+السيليه,Al Sailiya,Al Rayyan,55.0,official,[55],True,59
+لجبيلات,Lejbailat,Doha,64.0,official,[64],True,58
+الغانم الجديد,Al Ghanim Al Jadeed,Al Rayyan,55.0,official,[55],True,57
+جريان نجيمه,Jeryan Nejaima,Doha,68.0,official,[68],True,57
+الريان العتيق,Rayan Al-ateeq,Al Rayyan,52.0,official,[52],True,57
+فريج المناصير,Fereej Al Manaseer,Al Rayyan,55.0,official,[55],True,57
+فريج السودان 55,Fereej Al Soudan 55,Al Rayyan,55.0,number,[55],True,55
+الهتمي الجديد,New Al Hitmi,Doha,37.0,official,[37],True,55
+الثميد,Al Themaid,Al Rayyan,51.0,official,"[51, 79]",True,54
+المعموره 43,Al Maamoura 43,Doha,43.0,number,[43],True,53
+عنيزه 65,Onaiza 65,Doha,65.0,number,[65],True,52
+ازغوي,Izghawa,Umm Slal,,ambiguous,,,49
+المرخيه,Al Markhiya,Doha,33.0,official,[33],True,49
+السد 38,Al Sadd 38,Doha,38.0,number,[38],True,44
+فريج بن محمود 22,Fereej Bin Mahmoud 22,Doha,22.0,number,[22],True,43
+بو فسيله,Bu Fasseela,Umm Slal,71.0,official,[71],True,43
+ازغوي 71,Izghawa 71,Umm Slal,71.0,number,[71],True,42
+عنيزه 66,Onaiza 66,Doha,66.0,number,[66],True,40
+لغويريه,Al Ghuwariyah,Al Khor and Al Thakhira,76.0,official,[76],True,39
+السد 39,Al Sadd 39,Doha,39.0,number,[39],True,39
+الثمامه,Al Thumama,Al Wakra,,ambiguous,[85],,38
+نعيجه 41,Nuaija 41,Doha,41.0,number,[41],True,37
+جزيره اللؤلؤه,The Pearl Island,Doha,,none,,,37
+لوسيل 69,Lusail 69,Al Daayen,69.0,number,[69],True,35
+الشيحانيه,Al-Shahaniya,Al Shahniya,80.0,official,[80],True,34
+فريج السودان,Fereej Al Soudan,Al Rayyan,,ambiguous,,,33
+معيذر الوكير,Muaither Al Wukair,Al Wakra,91.0,official,[91],True,32
+فريج العسيري,Fereej Al Asiri,Doha,56.0,name,,,32
+المطار,Airport area,Doha,,none,,,30
+فريج النصر,Fereej Al Nasr,Doha,39.0,official,[39],True,29
+محيرجه,Mehairja,Al Rayyan,54.0,official,"[54, 74]",True,29
+الرفاع,Al Rufaa,Doha,17.0,official,[17],True,27
+مسيمير,Mesaimeer,Al Rayyan,56.0,official,[56],True,27
+روضه ابا الحيران,Rawdat Abal Heeran,Al Rayyan,53.0,official,[53],True,27
+المعموره,Al Maamoura,Doha,56.0,name,,,27
+الخرايج,Al Kharayej,Doha,69.0,name,"[69, 83]",True,26
+لجميليه,Lijmiliya,Al Shahniya,,none,,,25
+فريج بن محمود 23,Fereej Bin Mahmoud 23,Doha,23.0,number,[23],True,24
+مشيرب,Msheireb,Doha,,ambiguous,,,22
+فريج السودان 54,Fereej Al Soudan 54,Al Rayyan,54.0,number,[54],True,21
+جليعه,Jelaiah,Doha,68.0,official,[68],True,19
+السيج,Al Seej,Al Rayyan,51.0,official,[51],True,18
+لجمليه,Lijmiliya,Al Shahniya,73.0,official,[73],True,18
+وادي السيل,Wadi Al Sail,Doha,,ambiguous,,,16
+لوسيل,Lusail,Doha,,ambiguous,,,16
+ام السنيم,Umm Al Seneem,Doha,,none,[56],,16
+مدينه الكعبان,Madinat Al Kaaban,Al Shamal,77.0,name,[75],False,14
+عفجه معيذر,Afjat Muaither,Al Wakra,91.0,official,[91],True,14
+الغانم العتيق 6,Old Al Ghanim 6,Doha,6.0,number,[6],True,14
+الخرايج,Al Kharayej,Al Daayen,69.0,official,"[69, 83]",True,13
+المرقاب الجديد,Al Mirqab al jadeed,Doha,39.0,official,[39],True,13
+مدينه الكعبان,Madinat Al Kaaban,Al Khor and Al Thakhira,75.0,official,[75],True,13
+فريج الزعيم,Fereej Al Zaeem,Al Rayyan,52.0,official,[52],True,11
+مشيرب 13,Msheireb 13,Doha,13.0,number,[13],True,11
+المرقاب,Al Mirqab,Doha,18.0,official,[18],True,11
+ام بشر,Umm Besher,Al Wakra,91.0,official,[91],True,10
+امريخ الجنوبي,Amuraikh Al Janoubi,Al Rayyan,,none,,,10
+جريان جنيحات,Jeryan Jenaihat,Umm Slal,70.0,name,[70],True,9
+فريج الاصمخ,Fereej Al Asmakh,Doha,5.0,official,[5],True,7
+عنيزه 63,Onaiza 63,Doha,63.0,number,[63],True,7
+الوجبه,Al Wajbah,Al Rayyan,53.0,official,[53],True,7
+لعبيب,Leabaib,Umm Slal,70.0,name,[70],True,7
+الدفنه,Al Dafna,Doha,,ambiguous,,,6
+العقله,Al Egla,Doha,69.0,name,[69],True,6
+ابا الظلوف,Aba Al Duloof,Al Khor and Al Thakhira,,none,[78],,6
+لجمليه,Lijmiliya,Al Rayyan,73.0,name,[73],True,6
+فريج الامير,Fereej Al Amir,Al Rayyan,54.0,official,[54],True,6
+براحه الجفيري,Barahat Al Jufairi,Doha,5.0,official,[5],True,6
+راس بو عبود,Ras Abu Aboud,Doha,,ambiguous,,,5
+النصرانيه,Al Nasraniya,Al Shahniya,85.0,official,[85],True,5
+السلطه,As Salatah,Doha,,none,,,5
+روضه الجهانيه,Rawdat Al Jahhaniya,Al Rayyan,51.0,official,[51],True,4
+لجميليه,Lijmiliya,Al Rayyan,,none,,,4
+الفروش,Al Froosh,Umm Slal,71.0,official,[71],True,4
+ام صلال الخريطيات,Umm Salal / Al Kharaitiyat,Umm Slal,,none,,,4
+روضه راشد,Rawdat Rashed,Al Shahniya,82.0,official,[82],True,4
+المعموره 43,Al Maamoura 43,Al Rayyan,43.0,number,[43],True,3
+ام قرن,Umm Garn,Umm Slal,70.0,name,"[70, 82, 85, 95]",True,3
+حاله اوبير,حالة اوبير,Al Daayen,70.0,official,[70],True,3
+وادي المزروعه,Al Mazrouah,Umm Slal,71.0,official,[71],True,2
+مطار الدوحه الدولي,Doha International Airport,Doha,48.0,official,[48],True,2
+لوسيل 69,Lusail 69,Doha,69.0,number,[69],True,2
+تنبك,Tenbek,Al Daayen,70.0,official,[70],True,2
+,,Al Khor and Al Thakhira,,none,,,2
+الثمامه 50,Al Thumama 50,Al Wakra,50.0,number,[50],True,2
+الخور,Al Khor,Al Daayen,74.0,name,[74],True,2
+الدفنه 61,Al Dafna 61,Doha,61.0,number,[61],True,2
+العب,Al Ebb,Umm Slal,70.0,name,"[70, 77]",True,2
+الشقب,Al Shagub,Al Rayyan,52.0,official,[52],True,2
+غار ثعيلب,Jabal Thuaileb,Doha,,none,[69],,2
+القصار,Al Qassar,Doha,,ambiguous,,,2
+عين سنان,Ain Sinan,Al Shamal,77.0,official,[77],True,2
+الغشاميه,Al Ghashamia,Al Shamal,77.0,official,[77],True,1
+الريان الجديد,New Al Rayyan,Doha,53.0,name,[53],True,1
+السوق,Al Souq,Doha,7.0,official,[7],True,1
+اسلطه,Slata,Doha,,none,[18],,1
+ازغوي 71,Izghawa 71,Al Rayyan,71.0,number,[71],True,1
+ازغوي 51,Izghawa 51,Umm Slal,51.0,number,[51],True,1
+,,Al Wakra,,none,,,1
+راس بو عبود 28,Ras Abu Aboud 28,Doha,28.0,number,[28],True,1
+ام عبيريه,Umm Ebairiya,Doha,71.0,name,"[71, 82]",True,1
+النقيان,Al Nigyan,Al Wakra,95.0,official,[95],True,1
+فريج الخليفات,Al Khulaifat,Doha,,none,,,1
+لعبيب,Leabaib,Doha,70.0,name,[70],True,1
+غار ثعيلب,Jabal Thuaileb,Al Daayen,69.0,official,[69],True,1
+مدينه حمد الطبيه,Hamad Medical City,Doha,37.0,official,[37],True,1
+وادي السيل 20,Wadi Al Sail 20,Doha,20.0,number,[20],True,1
